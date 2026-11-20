@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "fast-xml-parser": "^5.11.2",
+    "qrean": "^0.1.0",
     "webdialog": "github:SINtyanneru/WebDialog"
   }
 }

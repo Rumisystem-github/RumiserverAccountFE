@@ -1,18 +1,20 @@
-import { XMLParser } from "fast-xml-parser";
 import type { User } from "./Type/user";
-import { tokenkey_is_logined, tokenkey_sign } from "./Tool/Tokenkey";
+import { tokenkey_is_logined } from "./Tool/Tokenkey";
 import { api_get } from "./Tool/api";
 import type { GetSessionSelf } from "./Type/api_type";
+import { dialog_disable_default_css } from "webdialog";
 
 let user: User;
 
 export async function init() {
+	dialog_disable_default_css();
+
 	await login();
 }
 
 async function login() {
 	if ((await tokenkey_is_logined()) == false) {
-		//window.location.href = "/login.html";
+		window.location.href = "/login.html";
 		return;
 	}
 

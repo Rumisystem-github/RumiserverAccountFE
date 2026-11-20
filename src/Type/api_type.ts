@@ -8,3 +8,15 @@ export type GetSessionSelf = {
 	STATUS: boolean,
 	USER: User
 };
+
+export type GetTotp = {
+	STATUS: boolean,
+	SETTINGED: boolean
+};
+
+export type PostPrepareTotp = {
+	STATUS: boolean,
+	KEY_BASE64: string,
+	KEY_BASE32: string,
+	URL: string
+};

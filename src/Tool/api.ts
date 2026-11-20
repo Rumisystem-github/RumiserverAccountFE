@@ -74,7 +74,23 @@ export async function api_patch_xml<T>(path: string, body: any): Promise<T> {
 	);
 
 	const result = await api_patch<T>(
-		"/api/user/self",
+		path,
+		new TextEncoder().encode(xml)
+	);
+
+	return result;
+}
+
+export async function api_post_xml<T>(path: string, body: any): Promise<T> {
+	const xml_builder = new XMLBuilder({ ignoreAttributes: false, format: true, suppressEmptyNode: true });
+	const xml = xml_builder.build(
+		{
+			REQUEST: body
+		}
+	);
+
+	const result = await api_post<T>(
+		path,
 		new TextEncoder().encode(xml)
 	);
 
