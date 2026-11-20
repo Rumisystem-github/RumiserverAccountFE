@@ -72,8 +72,10 @@ async function login() {
 	change_prompt("お待ちください。");
 	mel.text_box.type = "text";
 	mel.text_box.name = "wait";
-	mel.next_button.onclick = null;
+	mel.text_box.onkeydown = null;
 	mel.text_box.disabled = true;
+
+	const publickey = await tokenkey_regist();
 
 	const xml_builder = new XMLBuilder({ ignoreAttributes: false, format: true, suppressEmptyNode: true });
 	let request_xml: string;
@@ -82,7 +84,8 @@ async function login() {
 		request_xml = xml_builder.build(
 			{
 				REQUEST: {
-					"USER_ID": user_id,
+					"PUBLICKEY": publickey,
+					"UID": user_id,
 					"PASSWORD": password
 				}
 			}
@@ -91,7 +94,8 @@ async function login() {
 		request_xml = xml_builder.build(
 			{
 				REQUEST: {
-					"USER_ID": user_id,
+					"PUBLICKEY": publickey,
+					"UID": user_id,
 					"PASSWORD": password,
 					"TOTP": totp
 				}
@@ -100,7 +104,7 @@ async function login() {
 	}
 
 	//APIへログイン要請
-	let ajax = await fetch(`https://${window.location.host}/api/Session`, {
+	let ajax = await fetch(`https://${window.location.host}/api/session`, {
 		method: "POST",
 		headers: {
 			"Content-Type": "application/xml; charset=UTF-8",
@@ -124,9 +128,11 @@ async function login() {
 			case "TOTP": {
 				change_prompt("二段階認証");
 				mel.text_box.disabled = false;
-				mel.next_button.onclick = function() {
-					totp = mel.text_box.value;
-					login();
+				mel.text_box.onkeydown = function(e) {
+					if (e.key === "Enter") {
+						totp = mel.text_box.value;
+						login();
+					}
 				};
 				return;
 			}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<HTML>
+	<HEAD>
+		<TITLE>るみさーばーアカウント</TITLE>
+
+		<LINK REL="stylesheet" HREF="https://rumishistem.co.jp/design/rumishistem.css">
+
+		<LINK REL="stylesheet" HREF="/Style/main.css">
+		<LINK REL="stylesheet" HREF="/Style/prof_edit.css">
+	</HEAD>
+	<BODY>
+		<DIV CLASS="PLATE">
+			<DIV>※仮デザインです</DIV>
+			<BUTTON ID="ICON_EDIT_BUTTON">アイコンを変更</BUTTON>
+			<BUTTON ID="HEADER_EDIT_BUTTON">ヘッダーを変更</BUTTON>
+			<DIV>
+				<INPUT TYPE="text" ID="USER_NAME" PLACEHOLDER="名前"><BR>
+				<TEXTAREA ID="USER_DESCRIPTION" PLACEHOLDER="プロフ"></TEXTAREA><BR>
+				<BUTTON ID="USER_EDIT_SAVE">保存</BUTTON>
+			</DIV>
+		</DIV>
+
+		<!--アイコン編集画面-->
+		<DIV CLASS="DIALOG_BG" ID="ICON_EDITOR_BG" STYLE="display: none;"></DIV>
+		<DIV CLASS="PLATE XY_CENTER EDITOR ICON_EDITOR" ID="ICON_EDITOR" STYLE="display: none;">
+			<IFRAME SRC="/icon_form.html"></IFRAME>
+		</DIV>
+
+		<!--ヘッダー編集画面-->
+		<DIV CLASS="DIALOG_BG" ID="HEADER_EDITOR_BG" STYLE="display: none;"></DIV>
+		<DIV CLASS="PLATE XY_CENTER EDITOR HEADER_EDITOR" ID="HEADER_EDITOR" STYLE="display: none;">
+			<IFRAME SRC="/header_form.html"></IFRAME>
+		</DIV>
+	</BODY>
+	<SCRIPT SRC="/src/prof_edit.ts" TYPE="module"></SCRIPT>
+</HTML>

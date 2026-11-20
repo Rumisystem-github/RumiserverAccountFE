@@ -3,14 +3,14 @@
 	<HEAD>
 		<TITLE>るみさーばーアカウント</TITLE>
 
-		<LINK REL="stylesheet" HREF="https://cdn.rumia.me/CSS/reset.css">
-		<LINK REL="stylesheet" HREF="https://cdn.rumia.me/CSS/DEFAULT.css">
-		<LINK REL="stylesheet" HREF="https://cdn.rumia.me/CSS/font.css">
+		<LINK REL="stylesheet" HREF="https://rumishistem.co.jp/design/rumishistem.css">
 
-		<LINK REL="stylesheet" HREF="/public/Style/dashboard.css">
+		<LINK REL="stylesheet" HREF="/Style/main.css">
+		<LINK REL="stylesheet" HREF="/Style/dashboard.css">
 	</HEAD>
 	<BODY>
 		<DIV CLASS="PLATE">
+			<A HREF="prof_edit.html"><BUTTON>プロフィール編集</BUTTON></A>
 			<BUTTON>うに</BUTTON>
 			<BUTTON>うに</BUTTON>
 			<BUTTON>うに</BUTTON>
@@ -19,26 +19,12 @@
 		</DIV>
 
 		<DIV CLASS="PLATE USER">
-			ダブルクリックすると編集できます。<BR>
-
 			<IMG CLASS="HEADER" ID="USER_HEADER">
 			<DIV>
 				<IMG CLASS="ICON" ID="USER_ICON">
 				<SPAN CLASS="NAME" ID="USER_NAME"></SPAN>
 				<DIV CLASS="DESCRIPTION" ID="USER_DESCRIPTION"></DIV>
 			</DIV>
-		</DIV>
-
-		<!--アイコン編集画面-->
-		<DIV CLASS="DIALOG_BG" ID="ICON_EDITOR_BG" STYLE="display: none;"></DIV>
-		<DIV CLASS="PLATE PLATE_CENTER EDITOR ICON_EDITOR" ID="ICON_EDITOR" STYLE="display: none;">
-			<IFRAME SRC="/icon_form.html"></IFRAME>
-		</DIV>
-
-		<!--ヘッダー編集画面-->
-		<DIV CLASS="DIALOG_BG" ID="HEADER_EDITOR_BG" STYLE="display: none;"></DIV>
-		<DIV CLASS="PLATE PLATE_CENTER EDITOR HEADER_EDITOR" ID="HEADER_EDITOR" STYLE="display: none;">
-			<IFRAME SRC="/header_form.html"></IFRAME>
 		</DIV>
 	</BODY>
 	<SCRIPT SRC="/src/dashboard.ts" TYPE="module"></SCRIPT>

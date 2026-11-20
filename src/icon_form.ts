@@ -1,5 +1,8 @@
-import { get_token, init } from "./main";
+import { show_dialog } from "webdialog";
+import { init } from "./main";
+import { api_patch } from "./Tool/api";
 import { aspect_calc, export_image_binary, preview_draw, wheel_zoom } from "./Tool/IconHeaderForm";
+import type { StandardAPIResult } from "./Type/api_type";
 
 const TARGET_WIDTH = 256;
 const TARGET_HEIGHT = 256;
@@ -168,15 +171,10 @@ async function apply() {
 	const h = Number.parseInt(mel.controle.h.value);
 	const binary = export_image_binary(x, y, w, h, TARGET_WIDTH, TARGET_HEIGHT, image);
 
-	let ajax = await fetch("/api/Icon", {
-		method: "PATCH",
-		headers: {
-			TOKEN: get_token(),
-			"Accept": "application/xml"
-		},
-		body: binary
-	});
-	const result = await ajax.text();
-
-	alert("変更しました、たぶん。");
+	const result = await api_patch<StandardAPIResult>("/api/user/self/icon", binary);
+	if (result.STATUS) {
+		show_dialog("変更しました、たぶん。");
+	} else {
+		show_dialog("エラー");
+	}
 }

@@ -1,4 +1,5 @@
 import { XMLBuilder, XMLParser } from "fast-xml-parser";
+import { tokenkey_regist } from "./Tool/Tokenkey";
 
 const redirect_table: Record<string, string> = {
 	"ilanes": "https://ilanes.rumiserver.com/",
@@ -78,6 +79,8 @@ async function login() {
 	mel.text_box.onkeydown = null;
 	mel.text_box.disabled = true;
 
+	const publickey = await tokenkey_regist();
+
 	const xml_builder = new XMLBuilder({ ignoreAttributes: false, format: true, suppressEmptyNode: true });
 	let request_xml: string;
 	
@@ -85,7 +88,8 @@ async function login() {
 		request_xml = xml_builder.build(
 			{
 				REQUEST: {
-					"USER_ID": user_id,
+					"PUBLICKEY": publickey,
+					"UID": user_id,
 					"PASSWORD": password
 				}
 			}
@@ -94,7 +98,8 @@ async function login() {
 		request_xml = xml_builder.build(
 			{
 				REQUEST: {
-					"USER_ID": user_id,
+					"PUBLICKEY": publickey,
+					"UID": user_id,
 					"PASSWORD": password,
 					"TOTP": totp
 				}
@@ -103,7 +108,7 @@ async function login() {
 	}
 
 	//APIへログイン要請
-	let ajax = await fetch(`https://${window.location.host}/api/Session`, {
+	let ajax = await fetch(`https://${window.location.host}/api/session`, {
 		method: "POST",
 		headers: {
 			"Content-Type": "application/xml; charset=UTF-8",
