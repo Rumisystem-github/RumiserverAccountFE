@@ -16,8 +16,7 @@ let mel = {
 	},
 	user_name: document.getElementById("USER_NAME")! as HTMLInputElement,
 	user_description_view: document.getElementById("USER_DESCRIPTION_VIEW")! as HTMLDivElement,
-	user_description: document.getElementById("USER_DESCRIPTION")! as HTMLInputElement,
-	save_button: document.getElementById("USER_EDIT_SAVE")! as HTMLButtonElement
+	user_description: document.getElementById("USER_DESCRIPTION")! as HTMLInputElement
 };
 
 window.addEventListener("load", async function() {
@@ -59,11 +58,16 @@ window.addEventListener("load", async function() {
 		mel.user_name.focus();
 	}
 
-	//入力欄から離れたら表示に戻す
-	mel.user_name.onblur = function() {
+	//入力欄から離れたら表示に戻し、変わっていたら保存する
+	mel.user_name.onblur = async function() {
+		const changed = mel.user_name.value != mel.user_name_view.textContent;
 		mel.user_name_view.textContent = mel.user_name.value;
 		mel.user_name.style.display = "none";
 		mel.user_name_view.style.display = "block";
+
+		if (changed) {
+			await save();
+		}
 	}
 
 	mel.user_name.onkeydown = function(e) {
@@ -79,23 +83,27 @@ window.addEventListener("load", async function() {
 		mel.user_description.focus();
 	}
 
-	//入力欄から離れたら表示に戻す
-	mel.user_description.onblur = function() {
+	//入力欄から離れたら表示に戻し、変わっていたら保存する
+	mel.user_description.onblur = async function() {
+		const changed = mel.user_description.value != mel.user_description_view.textContent;
 		mel.user_description_view.textContent = mel.user_description.value;
 		mel.user_description.style.display = "none";
 		mel.user_description_view.style.display = "block";
-	}
 
-	mel.save_button.onclick = async function() {
-		const result = await api_patch_xml<StandardAPIResult>("/api/user/self", {
-			"NAME": mel.user_name.value,
-			"DESCRIPTION": mel.user_description.value
-		});
-		if (result.STATUS == false) {
-			show_dialog("エラー");
-			return;
+		if (changed) {
+			await save();
 		}
-
-		window.location.reload();
 	}
 });
+
+//名前とプロフィールを保存する
+async function save() {
+	const result = await api_patch_xml<StandardAPIResult>("/api/user/self", {
+		"NAME": mel.user_name.value,
+		"DESCRIPTION": mel.user_description.value
+	});
+	if (result.STATUS == false) {
+		show_dialog("エラー");
+		return;
+	}
+}
