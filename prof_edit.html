@@ -10,13 +10,28 @@
 	</HEAD>
 	<BODY>
 		<DIV CLASS="PLATE">
-			<DIV>※仮デザインです</DIV>
-			<BUTTON ID="ICON_EDIT_BUTTON">アイコンを変更</BUTTON>
-			<BUTTON ID="HEADER_EDIT_BUTTON">ヘッダーを変更</BUTTON>
+			<H1>プロフィール編集</H1>
+		</DIV>
+
+		<DIV CLASS="PLATE USER">
+			<IMG CLASS="HEADER" ID="USER_HEADER">
 			<DIV>
-				<INPUT TYPE="text" ID="USER_NAME" PLACEHOLDER="名前"><BR>
-				<TEXTAREA ID="USER_DESCRIPTION" PLACEHOLDER="プロフ"></TEXTAREA><BR>
-				<BUTTON ID="USER_EDIT_SAVE">保存</BUTTON>
+				<IMG CLASS="ICON" ID="USER_ICON">
+				<DIV>
+					<BUTTON ID="ICON_EDIT_BUTTON">アイコンを変更</BUTTON>
+					<BUTTON ID="HEADER_EDIT_BUTTON">ヘッダーを変更</BUTTON>
+				</DIV>
+				<DIV>
+					名前
+					<INPUT TYPE="text" ID="USER_NAME" PLACEHOLDER="名前">
+				</DIV>
+				<DIV>
+					プロフィール
+					<TEXTAREA ID="USER_DESCRIPTION" PLACEHOLDER="プロフ"></TEXTAREA>
+				</DIV>
+				<DIV>
+					<BUTTON ID="USER_EDIT_SAVE">保存</BUTTON>
+				</DIV>
 			</DIV>
 		</DIV>
 

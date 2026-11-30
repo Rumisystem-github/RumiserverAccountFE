@@ -3,6 +3,8 @@ import { get_user, init } from "./main";
 import { api_patch_xml } from "./Tool/api";
 import type { StandardAPIResult } from "./Type/api_type";
 let mel = {
+	user_icon: document.getElementById("USER_ICON")! as HTMLImageElement,
+	user_header: document.getElementById("USER_HEADER")! as HTMLImageElement,
 	icon_edit_button: document.getElementById("ICON_EDIT_BUTTON")! as HTMLButtonElement,
 	header_edit_button: document.getElementById("HEADER_EDIT_BUTTON")! as HTMLButtonElement,
 	icon_editor: {
@@ -21,6 +23,8 @@ let mel = {
 window.addEventListener("load", async function() {
 	await init();
 
+	mel.user_icon.src = get_user().ICON_URL;
+	mel.user_header.src = get_user().HEADER_URL;
 	mel.user_name.value = get_user().NAME;
 	mel.user_description.value = get_user().DESCRIPTION;
 
