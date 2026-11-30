@@ -20,3 +20,19 @@
 	margin-top: 15px;
 	text-align: right;
 }
+
+.UNIT_ROW{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+
+	margin-top: 10px;
+}
+
+.UNIT_ROW .UNIT_NAME{
+	width: 7em;
+}
+
+.UNIT_ROW .UNIT_SAMPLE{
+	color: gray;
+}

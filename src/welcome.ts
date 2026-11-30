@@ -1,17 +1,22 @@
 import { show_dialog } from "webdialog";
 import { get_user, init } from "./main";
 import { api_patch_xml } from "./Tool/api";
+import { unit_select_list } from "./Tool/unit";
 import type { StandardAPIResult } from "./Type/api_type";
 let mel = {
 	step_welcome: document.getElementById("STEP_WELCOME")! as HTMLDivElement,
 	step_profile: document.getElementById("STEP_PROFILE")! as HTMLDivElement,
+	step_unit: document.getElementById("STEP_UNIT")! as HTMLDivElement,
 	welcome_next: document.getElementById("WELCOME_NEXT")! as HTMLButtonElement,
 	user_icon: document.getElementById("USER_ICON")! as HTMLImageElement,
 	user_header: document.getElementById("USER_HEADER")! as HTMLImageElement,
 	user_name: document.getElementById("USER_NAME")! as HTMLInputElement,
 	icon_change: document.getElementById("ICON_CHANGE")! as HTMLButtonElement,
 	header_change: document.getElementById("HEADER_CHANGE")! as HTMLButtonElement,
-	profile_done: document.getElementById("PROFILE_DONE")! as HTMLButtonElement,
+	profile_next: document.getElementById("PROFILE_NEXT")! as HTMLButtonElement,
+	unit_list: document.getElementById("UNIT_LIST")! as HTMLDivElement,
+	unit_back: document.getElementById("UNIT_BACK")! as HTMLButtonElement,
+	unit_done: document.getElementById("UNIT_DONE")! as HTMLButtonElement,
 	icon_editor: {
 		bg :document.getElementById("ICON_EDITOR_BG")! as HTMLDivElement,
 		editor: document.getElementById("ICON_EDITOR")! as HTMLDivElement
@@ -65,8 +70,8 @@ window.addEventListener("load", async function() {
 		}
 	}
 
-	//完了でユーザー名を保存してダッシュボードへ
-	mel.profile_done.onclick = async function() {
+	//次へでユーザー名を保存して単位設定画面へ
+	mel.profile_next.onclick = async function() {
 		if (mel.user_name.value == "") {
 			show_dialog("ユーザー名を入力してください");
 			return;
@@ -77,6 +82,69 @@ window.addEventListener("load", async function() {
 			"DESCRIPTION": get_user().DESCRIPTION
 		});
 		if (result.STATUS == false) {
+			show_dialog("エラー");
+			return;
+		}
+
+		mel.step_profile.style.display = "none";
+		mel.step_unit.style.display = "block";
+	}
+
+	//単位の選択肢を作る
+	const unit_select_map: Record<string, HTMLSelectElement> = {};
+	for (const def of unit_select_list) {
+		const row = document.createElement("DIV");
+		row.className = "UNIT_ROW";
+
+		const name = document.createElement("SPAN");
+		name.className = "UNIT_NAME";
+		name.textContent = def.name;
+		row.appendChild(name);
+
+		const select = document.createElement("SELECT");
+		for (const option of def.options) {
+			const option_el = document.createElement("OPTION");
+			option_el.value = option.value;
+			option_el.textContent = option.label;
+			select.appendChild(option_el);
+		}
+		select.value = def.default_value;
+		row.appendChild(select);
+		unit_select_map[def.column] = select;
+
+		const sample = document.createElement("SPAN");
+		sample.className = "UNIT_SAMPLE";
+		row.appendChild(sample);
+
+		const update_sample = function() {
+			sample.textContent = "→ " + def.format[select.value](def.sample);
+		};
+		select.onchange = update_sample;
+		update_sample();
+
+		mel.unit_list.appendChild(row);
+	}
+
+	//戻るでプロフィール設定画面へ
+	mel.unit_back.onclick = function() {
+		mel.step_unit.style.display = "none";
+		mel.step_profile.style.display = "block";
+	}
+
+	//完了で単位を保存してダッシュボードへ
+	mel.unit_done.onclick = async function() {
+		const body: Record<string, string> = {};
+		for (const def of unit_select_list) {
+			body[def.column] = unit_select_map[def.column].value;
+		}
+
+		try {
+			const result = await api_patch_xml<StandardAPIResult>("/api/user/self/unit", body);
+			if (result.STATUS == false) {
+				show_dialog("エラー");
+				return;
+			}
+		} catch {
 			show_dialog("エラー");
 			return;
 		}
