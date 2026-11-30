@@ -37,6 +37,14 @@
 	gap: 10px;
 }
 
+.USER .HEADER, .ICON_AREA .ICON, .ICON_AREA .NAME{
+	cursor: pointer;
+}
+
+.ICON_AREA .NAME{
+	font-size: 30px;
+}
+
 .FIELD{
 	margin-top: 15px;
 }

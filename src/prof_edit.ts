@@ -5,8 +5,7 @@ import type { StandardAPIResult } from "./Type/api_type";
 let mel = {
 	user_icon: document.getElementById("USER_ICON")! as HTMLImageElement,
 	user_header: document.getElementById("USER_HEADER")! as HTMLImageElement,
-	icon_edit_button: document.getElementById("ICON_EDIT_BUTTON")! as HTMLButtonElement,
-	header_edit_button: document.getElementById("HEADER_EDIT_BUTTON")! as HTMLButtonElement,
+	user_name_view: document.getElementById("USER_NAME_VIEW")! as HTMLSpanElement,
 	icon_editor: {
 		bg :document.getElementById("ICON_EDITOR_BG")! as HTMLDivElement,
 		editor: document.getElementById("ICON_EDITOR")! as HTMLDivElement
@@ -26,9 +25,11 @@ window.addEventListener("load", async function() {
 	mel.user_icon.src = get_user().ICON_URL;
 	mel.user_header.src = get_user().HEADER_URL;
 	mel.user_name.value = get_user().NAME;
+	mel.user_name_view.textContent = get_user().NAME;
 	mel.user_description.value = get_user().DESCRIPTION;
 
-	mel.header_edit_button.onclick = function() {
+	//ヘッダーをダブルクリックでヘッダー変更
+	mel.user_header.ondblclick = function() {
 		mel.header_editor.bg.style.display = "block";
 		mel.header_editor.editor.style.display = "block";
 
@@ -38,13 +39,34 @@ window.addEventListener("load", async function() {
 		}
 	}
 
-	mel.icon_edit_button.onclick = function() {
+	//アイコンをダブルクリックでアイコン変更
+	mel.user_icon.ondblclick = function() {
 		mel.icon_editor.bg.style.display = "block";
 		mel.icon_editor.editor.style.display = "block";
 
 		mel.icon_editor.bg.onclick = function() {
 			mel.icon_editor.bg.style.display = "none";
 			mel.icon_editor.editor.style.display = "none";
+		}
+	}
+
+	//名前をダブルクリックで名前変更(入力欄に切り替える)
+	mel.user_name_view.ondblclick = function() {
+		mel.user_name_view.style.display = "none";
+		mel.user_name.style.display = "block";
+		mel.user_name.focus();
+	}
+
+	//入力欄から離れたら表示に戻す
+	mel.user_name.onblur = function() {
+		mel.user_name_view.textContent = mel.user_name.value;
+		mel.user_name.style.display = "none";
+		mel.user_name_view.style.display = "block";
+	}
+
+	mel.user_name.onkeydown = function(e) {
+		if (e.key == "Enter") {
+			mel.user_name.blur();
 		}
 	}
 
