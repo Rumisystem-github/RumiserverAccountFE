@@ -24,6 +24,59 @@ function make_def(group: string, column: string, name: string, default_value: st
 	return { group: group, column: column, name: name, default_value: default_value, options: options, format: format };
 }
 
+//日付の表示例は、起算日の設定と組み合わせて組み立てる
+const era_label: Record<string, string> = {
+	seireki: "2026年",
+	seireki_birth: "2026年",
+	kouki: "皇紀2686年",
+	juche: "主体115年",
+	wareki: "令和8年",
+	thai: "2569年",
+	minguo: "民国115年",
+	dangi: "檀紀4359年",
+	saka: "1948年",
+	vikram: "2083年",
+	hijri: "1448年",
+	persian: "1405年",
+	hebrew: "5787年",
+	ethiopian: "2019年",
+	french: "235年",
+	unix: ""
+};
+
+const era_year: Record<string, string> = {
+	seireki: "2026",
+	seireki_birth: "2026",
+	kouki: "2686",
+	juche: "115",
+	wareki: "8",
+	thai: "2569",
+	minguo: "115",
+	dangi: "4359",
+	saka: "1948",
+	vikram: "2083",
+	hijri: "1448",
+	persian: "1405",
+	hebrew: "5787",
+	ethiopian: "2019",
+	french: "235",
+	unix: ""
+};
+
+//日付形式×起算日での表示例(サンプルの日付は3月5日)
+export function date_preview(date_value: string, epoch_value: string): string {
+	if (epoch_value == "unix") {
+		return "1796036400";
+	}
+	switch (date_value) {
+		case "kanji_zero": return era_label[epoch_value] + "03月05日";
+		case "kanji": return era_label[epoch_value] + "3月5日";
+		case "american": return "03/05/" + era_year[epoch_value];
+		case "greek": return "05/03/" + era_year[epoch_value];
+	}
+	return "";
+}
+
 export const format_select_list: FormatSelectDef[] = [
 	//数値
 	make_def("数値", "NUMBER", "数値記法", "comma_4", [

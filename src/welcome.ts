@@ -2,7 +2,7 @@ import { show_dialog } from "webdialog";
 import { get_user, init } from "./main";
 import { api_get, api_patch_xml } from "./Tool/api";
 import { unit_select_list } from "./Tool/unit";
-import { format_select_list } from "./Tool/format";
+import { format_select_list, date_preview } from "./Tool/format";
 import type { StandardAPIResult } from "./Type/api_type";
 let mel = {
 	step_welcome: document.getElementById("STEP_WELCOME")! as HTMLDivElement,
@@ -133,6 +133,7 @@ window.addEventListener("load", async function() {
 	//フォーマットの選択肢を作る(グループごとにFIELDSETでまとめる)
 	const format_select_map: Record<string, HTMLSelectElement> = {};
 	const format_row_map: Record<string, HTMLDivElement> = {};
+	const format_sample_map: Record<string, HTMLSpanElement> = {};
 	let current_group: string | null = null;
 	let current_fieldset: HTMLFieldSetElement | null = null;
 	for (const def of format_select_list) {
@@ -168,6 +169,7 @@ window.addEventListener("load", async function() {
 		const sample = document.createElement("span");
 		sample.className = "UNIT_SAMPLE";
 		row.appendChild(sample);
+		format_sample_map[def.column] = sample;
 
 		const update_sample = function() {
 			sample.innerHTML = "→ " + def.format[select.value]();
@@ -177,6 +179,14 @@ window.addEventListener("load", async function() {
 
 		current_fieldset!.appendChild(row);
 	}
+
+	//日付の表示例は起算日の設定に同期する
+	const update_date_preview = function() {
+		format_sample_map["DATE"].innerHTML = "→ " + date_preview(format_select_map["DATE"].value, format_select_map["EPOCH"].value);
+	};
+	format_select_map["DATE"].onchange = update_date_preview;
+	format_select_map["EPOCH"].addEventListener("change", update_date_preview);
+	update_date_preview();
 
 	//深夜表記は24時間表記のときだけ選べる
 	const update_night = function() {
