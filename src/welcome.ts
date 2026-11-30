@@ -1,12 +1,14 @@
 import { show_dialog } from "webdialog";
 import { get_user, init } from "./main";
-import { api_patch_xml } from "./Tool/api";
+import { api_get, api_patch_xml } from "./Tool/api";
 import { unit_select_list } from "./Tool/unit";
+import { format_select_list } from "./Tool/format";
 import type { StandardAPIResult } from "./Type/api_type";
 let mel = {
 	step_welcome: document.getElementById("STEP_WELCOME")! as HTMLDivElement,
 	step_profile: document.getElementById("STEP_PROFILE")! as HTMLDivElement,
 	step_unit: document.getElementById("STEP_UNIT")! as HTMLDivElement,
+	step_format: document.getElementById("STEP_FORMAT")! as HTMLDivElement,
 	welcome_next: document.getElementById("WELCOME_NEXT")! as HTMLButtonElement,
 	user_icon: document.getElementById("USER_ICON")! as HTMLImageElement,
 	user_header: document.getElementById("USER_HEADER")! as HTMLImageElement,
@@ -16,7 +18,10 @@ let mel = {
 	profile_next: document.getElementById("PROFILE_NEXT")! as HTMLButtonElement,
 	unit_list: document.getElementById("UNIT_LIST")! as HTMLDivElement,
 	unit_back: document.getElementById("UNIT_BACK")! as HTMLButtonElement,
-	unit_done: document.getElementById("UNIT_DONE")! as HTMLButtonElement,
+	unit_next: document.getElementById("UNIT_NEXT")! as HTMLButtonElement,
+	format_list: document.getElementById("FORMAT_LIST")! as HTMLDivElement,
+	format_back: document.getElementById("FORMAT_BACK")! as HTMLButtonElement,
+	format_done: document.getElementById("FORMAT_DONE")! as HTMLButtonElement,
 	icon_editor: {
 		bg :document.getElementById("ICON_EDITOR_BG")! as HTMLDivElement,
 		editor: document.getElementById("ICON_EDITOR")! as HTMLDivElement
@@ -125,14 +130,59 @@ window.addEventListener("load", async function() {
 		mel.unit_list.appendChild(row);
 	}
 
+	//フォーマットの選択肢を作る
+	const format_select_map: Record<string, HTMLSelectElement> = {};
+	for (const def of format_select_list) {
+		const row = document.createElement("div");
+		row.className = "UNIT_ROW";
+
+		const name = document.createElement("span");
+		name.className = "UNIT_NAME";
+		name.textContent = def.name;
+		row.appendChild(name);
+
+		const select = document.createElement("select");
+		for (const option of def.options) {
+			const option_el = document.createElement("option");
+			option_el.value = option.value;
+			option_el.textContent = option.label;
+			select.appendChild(option_el);
+		}
+		select.value = def.default_value;
+		row.appendChild(select);
+		format_select_map[def.column] = select;
+
+		const sample = document.createElement("span");
+		sample.className = "UNIT_SAMPLE";
+		row.appendChild(sample);
+
+		const update_sample = function() {
+			sample.textContent = "→ " + def.format[select.value]();
+		};
+		select.onchange = update_sample;
+		update_sample();
+
+		mel.format_list.appendChild(row);
+	}
+
+	//開いたときに今の設定をGETでロードする(取れなければデフォルトのまま)
+	try {
+		const unit_result = await api_get<Record<string, string>>("/api/user/self/unit");
+		apply_values(unit_select_map, unit_result);
+	} catch {}
+	try {
+		const format_result = await api_get<Record<string, string>>("/api/user/self/format");
+		apply_values(format_select_map, format_result);
+	} catch {}
+
 	//戻るでプロフィール設定画面へ
 	mel.unit_back.onclick = function() {
 		mel.step_unit.style.display = "none";
 		mel.step_profile.style.display = "block";
 	}
 
-	//完了で単位を保存してダッシュボードへ
-	mel.unit_done.onclick = async function() {
+	//次へで単位を保存してフォーマット設定画面へ
+	mel.unit_next.onclick = async function() {
 		const body: Record<string, string> = {};
 		for (const def of unit_select_list) {
 			body[def.column] = unit_select_map[def.column].value;
@@ -149,6 +199,51 @@ window.addEventListener("load", async function() {
 			return;
 		}
 
+		mel.step_unit.style.display = "none";
+		mel.step_format.style.display = "block";
+	}
+
+	//戻るで単位設定画面へ
+	mel.format_back.onclick = function() {
+		mel.step_format.style.display = "none";
+		mel.step_unit.style.display = "block";
+	}
+
+	//完了でフォーマットを保存してダッシュボードへ
+	mel.format_done.onclick = async function() {
+		const body: Record<string, string> = {};
+		for (const def of format_select_list) {
+			body[def.column] = format_select_map[def.column].value;
+		}
+
+		try {
+			const result = await api_patch_xml<StandardAPIResult>("/api/user/self/format", body);
+			if (result.STATUS == false) {
+				show_dialog("エラー");
+				return;
+			}
+		} catch {
+			show_dialog("エラー");
+			return;
+		}
+
 		window.location.href = "/dashboard.html";
 	}
 });
+
+//GETした今の設定を選択肢へ反映する(選択肢にない値は無視)
+function apply_values(select_map: Record<string, HTMLSelectElement>, result: Record<string, string>) {
+	for (const column in select_map) {
+		const value = result[column];
+		if (value == null) continue;
+
+		const select = select_map[column];
+		for (let i = 0; i < select.options.length; i++) {
+			if (select.options[i].value === value) {
+				select.value = value;
+				select.dispatchEvent(new Event("change"));
+				break;
+			}
+		}
+	}
+}
