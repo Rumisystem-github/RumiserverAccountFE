@@ -180,12 +180,13 @@ window.addEventListener("load", async function() {
 		current_fieldset!.appendChild(row);
 	}
 
-	//日付の表示例は起算日の設定に同期する
+	//日付の表示例は起算日と月の設定に同期する
 	const update_date_preview = function() {
-		format_sample_map["DATE"].innerHTML = "→ " + date_preview(format_select_map["DATE"].value, format_select_map["EPOCH"].value);
+		format_sample_map["DATE"].innerHTML = "→ " + date_preview(format_select_map["DATE"].value, format_select_map["EPOCH"].value, format_select_map["MONTH"].value);
 	};
 	format_select_map["DATE"].onchange = update_date_preview;
 	format_select_map["EPOCH"].addEventListener("change", update_date_preview);
+	format_select_map["MONTH"].addEventListener("change", update_date_preview);
 	update_date_preview();
 
 	//深夜表記は24時間表記のときだけ選べる

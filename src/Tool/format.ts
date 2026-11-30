@@ -63,18 +63,29 @@ const era_year: Record<string, string> = {
 	unix: ""
 };
 
-//日付形式×起算日での表示例(サンプルの日付は3月5日)
-export function date_preview(date_value: string, epoch_value: string): string {
+//日付形式×起算日×月での表示例(サンプルの日付は3月5日)
+export function date_preview(date_value: string, epoch_value: string, month_value: string): string {
 	if (epoch_value == "unix") {
 		return "1796036400";
 	}
-	switch (date_value) {
-		case "kanji_zero": return era_label[epoch_value] + "03月05日";
-		case "kanji": return era_label[epoch_value] + "3月5日";
-		case "american": return "03/05/" + era_year[epoch_value];
-		case "greek": return "05/03/" + era_year[epoch_value];
+	const year = era_year[epoch_value];
+	if (date_value == "american") {
+		if (month_value == "english") return "March 5, " + year;
+		if (month_value == "japanese") return "弥生 5, " + year;
+		return "03/05/" + year;
 	}
-	return "";
+	if (date_value == "greek") {
+		if (month_value == "english") return "5 March " + year;
+		if (month_value == "japanese") return "5 弥生 " + year;
+		return "05/03/" + year;
+	}
+	//漢字系: 月は数字・和風月名・英語のどれでも組み合わせる
+	let month_part: string;
+	if (month_value == "japanese") month_part = "弥生";
+	else if (month_value == "english") month_part = "March";
+	else month_part = date_value == "kanji_zero" ? "03月" : "3月";
+	const day_part = date_value == "kanji_zero" ? "05日" : "5日";
+	return era_label[epoch_value] + month_part + day_part;
 }
 
 export const format_select_list: FormatSelectDef[] = [
