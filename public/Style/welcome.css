@@ -1,0 +1,22 @@
+.WELCOME{
+	text-align: center;
+}
+
+.WELCOME .NEXT_ROW{
+	margin-top: 20px;
+}
+
+.BUTTON_ROW{
+	display: flex;
+	gap: 10px;
+}
+
+.NOTE{
+	color: gray;
+	font-size: 0.9em;
+}
+
+.DONE_ROW{
+	margin-top: 15px;
+	text-align: right;
+}
