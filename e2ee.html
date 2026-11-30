@@ -39,6 +39,27 @@
 					<BUTTON ID="INITIAL_SETTING_INFO_NEXT">次へ</BUTTON>
 				</DIV>
 			</DIV>
+			<DIV ID="INITIAL_SETTING_PASSCODE" STYLE="display: none;">
+				<DIV>
+					このデバイス用のパスコード(任意)
+					<BR>
+					パスコードを設定すると、このデバイスでは次回からパスフレーズの代わりにパスコードで金庫を開けます。
+					パスコードはこのデバイスにだけ保存され、サーバーには送られません。
+				</DIV>
+				<DIV>
+					パスコード(4文字以上)
+					<INPUT TYPE="password" ID="INITIAL_SETTING_PASSCODE_INPUT" STYLE="width: 100%;">
+				</DIV>
+				<DIV>
+					パスコード(確認)
+					<INPUT TYPE="password" ID="INITIAL_SETTING_PASSCODE_CONFIRM" STYLE="width: 100%;">
+				</DIV>
+				<DIV ID="INITIAL_SETTING_PASSCODE_ERROR" STYLE="display: none;"></DIV>
+				<DIV>
+					<BUTTON ID="INITIAL_SETTING_PASSCODE_SET">設定する</BUTTON>
+					<BUTTON ID="INITIAL_SETTING_PASSCODE_SKIP">設定しない</BUTTON>
+				</DIV>
+			</DIV>
 		</DIV>
 	</BODY>
 	<SCRIPT SRC="/src/e2ee.ts" TYPE="module"></SCRIPT>

@@ -1,7 +1,8 @@
 import { show_yes_no } from "webdialog";
 import { ARGON2_PARAMS, gen_masterkey } from "./E2EE/masterkey";
+import { save_masterkey_with_passcode } from "./E2EE/passcode";
 import { get_user, init } from "./main";
-import { api_get, api_post, api_post_xml } from "./Tool/api";
+import { api_get, api_post_xml } from "./Tool/api";
 import { encrypt, import_key } from "./Tool/encrypt";
 import type { GetVaultStatus, StandardAPIResult } from "./Type/api_type";
 
@@ -14,6 +15,14 @@ let mel = {
 			passphrase: document.getElementById("INITIAL_SETTING_INFO_PASSPHRASE")! as HTMLInputElement,
 			dl: document.getElementById("INITIAL_SETTING_INFO_DL")! as HTMLButtonElement,
 			next: document.getElementById("INITIAL_SETTING_INFO_NEXT")! as HTMLButtonElement
+		},
+		passcode: {
+			parent: document.getElementById("INITIAL_SETTING_PASSCODE")! as HTMLDivElement,
+			input: document.getElementById("INITIAL_SETTING_PASSCODE_INPUT")! as HTMLInputElement,
+			confirm: document.getElementById("INITIAL_SETTING_PASSCODE_CONFIRM")! as HTMLInputElement,
+			error: document.getElementById("INITIAL_SETTING_PASSCODE_ERROR")! as HTMLDivElement,
+			set: document.getElementById("INITIAL_SETTING_PASSCODE_SET")! as HTMLButtonElement,
+			skip: document.getElementById("INITIAL_SETTING_PASSCODE_SKIP")! as HTMLButtonElement
 		}
 	}
 };
@@ -44,18 +53,53 @@ window.addEventListener("load", async function() {
 			}
 
 			mel.initial_setting.info.next.onclick = async function() {
-				//TODO:任意でパスコード設定画面を出す
-				//パスコードからKDFし、AES鍵を作ってその鍵でマスター鍵を保存する。
-				//任意なので、拒否もできる。
+				const q = await show_yes_no("パスフレーズをきちんと保存しましたか？");
+				if (q == false) return;
 
-				// const q = await show_yes_no("パスフレーズをきちんと保存しましたか？");
-				// if (q == false) return;
+				//任意のパスコード設定(このデバイス専用。拒否もできる)
+				await setting_passcode(master_key.key);
 
-				// await regist_masterkey_salt(master_key.key, master_key.salt);
+				await regist_masterkey_salt(master_key.key, master_key.salt);
+
+				location.reload();
 			};
 		})();
 	}
 });
+
+/**
+ * パスコード設定画面を出し、「設定する」か「設定しない」が押されるまで待つ
+ * パスコードは任意なので、設定しなくても先へ進む
+ */
+function setting_passcode(master_key: Uint8Array): Promise<void> {
+	return new Promise(function(resolve) {
+		mel.initial_setting.info.parent.style.display = "none";
+		mel.initial_setting.passcode.parent.style.display = "block";
+
+		mel.initial_setting.passcode.skip.onclick = function() {
+			resolve();
+		};
+
+		mel.initial_setting.passcode.set.onclick = async function() {
+			const passcode = mel.initial_setting.passcode.input.value;
+			if (passcode != mel.initial_setting.passcode.confirm.value) {
+				mel.initial_setting.passcode.error.textContent = "パスコードが一致しません";
+				mel.initial_setting.passcode.error.style.display = "block";
+				return;
+			}
+
+			try {
+				await save_masterkey_with_passcode(master_key, passcode);
+			} catch (ex) {
+				mel.initial_setting.passcode.error.textContent = (ex as Error).message;
+				mel.initial_setting.passcode.error.style.display = "block";
+				return;
+			}
+
+			resolve();
+		};
+	});
+}
 
 /**
  * 金庫はセットアップ済みか？
@@ -68,19 +112,19 @@ async function is_vault_settinged(): Promise<boolean> {
 async function regist_masterkey_salt(master_key: Uint8Array, salt: Uint8Array) {
 	const check_encrypted = await encrypt((await import_key(master_key)), new TextEncoder().encode(get_user().ID));
 
-	// let result = await api_post_xml<StandardAPIResult>("/api/vault", {
-	// 	SALT: salt.toBase64(),
-	// 	ALGORITHM: "ARGON2ID",
-	// 	VERSION: 1,
-	// 	MEMORY: ARGON2_PARAMS.memorySize,
-	// 	ITERATION: ARGON2_PARAMS.iterations,
-	// 	PARALLELISM: ARGON2_PARAMS.parallelism,
-	// 	CHECK_CIPHER: check_encrypted.cipher.toBase64(),
-	// 	CHECK_IV: check_encrypted.iv.toBase64(),
-	// 	CHECK_TAG: check_encrypted.tag.toBase64()
-	// });
+	let result = await api_post_xml<StandardAPIResult>("/api/vault", {
+		SALT: salt.toBase64(),
+		ALGORITHM: "ARGON2ID",
+		VERSION: 1,
+		MEMORY: ARGON2_PARAMS.memorySize,
+		ITERATION: ARGON2_PARAMS.iterations,
+		PARALLELISM: ARGON2_PARAMS.parallelism,
+		CHECK_CIPHER: check_encrypted.cipher.toBase64(),
+		CHECK_IV: check_encrypted.iv.toBase64(),
+		CHECK_TAG: check_encrypted.tag.toBase64()
+	});
 
-	// if (result.STATUS == false) {
-	// 	throw new Error("失敗！");
-	// }
+	if (result.STATUS == false) {
+		throw new Error("失敗！");
+	}
 }
