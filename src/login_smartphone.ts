@@ -1,4 +1,5 @@
 import { XMLBuilder, XMLParser } from "fast-xml-parser";
+import { tokenkey_regist } from "./Tool/Tokenkey";
 
 const redirect_table: Record<string, string> = {
 	"ilanes": "https://ilanes.rumiserver.com/",
