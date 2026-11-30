@@ -16,20 +16,22 @@
 		<DIV CLASS="PLATE USER">
 			<IMG CLASS="HEADER" ID="USER_HEADER">
 			<DIV>
-				<IMG CLASS="ICON" ID="USER_ICON">
-				<DIV>
-					<BUTTON ID="ICON_EDIT_BUTTON">アイコンを変更</BUTTON>
-					<BUTTON ID="HEADER_EDIT_BUTTON">ヘッダーを変更</BUTTON>
+				<DIV CLASS="ICON_AREA">
+					<IMG CLASS="ICON" ID="USER_ICON">
+					<DIV>
+						<BUTTON ID="ICON_EDIT_BUTTON">アイコンを変更</BUTTON>
+						<BUTTON ID="HEADER_EDIT_BUTTON">ヘッダーを変更</BUTTON>
+					</DIV>
 				</DIV>
-				<DIV>
+				<DIV CLASS="FIELD">
 					名前
-					<INPUT TYPE="text" ID="USER_NAME" PLACEHOLDER="名前">
+					<INPUT TYPE="text" ID="USER_NAME" PLACEHOLDER="名前" STYLE="width: 100%;">
 				</DIV>
-				<DIV>
+				<DIV CLASS="FIELD">
 					プロフィール
-					<TEXTAREA ID="USER_DESCRIPTION" PLACEHOLDER="プロフ"></TEXTAREA>
+					<TEXTAREA ID="USER_DESCRIPTION" PLACEHOLDER="プロフ" ROWS="4" STYLE="width: 100%;"></TEXTAREA>
 				</DIV>
-				<DIV>
+				<DIV CLASS="FIELD">
 					<BUTTON ID="USER_EDIT_SAVE">保存</BUTTON>
 				</DIV>
 			</DIV>

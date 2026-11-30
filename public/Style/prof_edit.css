@@ -25,12 +25,23 @@
 	background-color: white;
 
 	margin-top: -5px;
+	padding: 15px;
 
 	border-end-start-radius: 10px;
 	border-end-end-radius: 10px;
 }
 
-.USER > div > .ICON{
+.ICON_AREA{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.FIELD{
+	margin-top: 15px;
+}
+
+.USER > div .ICON{
 	width: calc(var(--USER_ICON_SIZE) + 10px);
 	height: calc(var(--USER_ICON_SIZE) + 10px);
 
