@@ -22,7 +22,7 @@ function make_def(column: string, name: string, default_value: string, entries: 
 }
 
 export const format_select_list: FormatSelectDef[] = [
-	make_def("NUMBER", "数値記法", "comma_3", [
+	make_def("NUMBER", "数値記法", "comma_4", [
 		["comma_3", "3桁コンマ区切り", "1,560,000"],
 		["comma_4", "4桁コンマ区切り", "156,0000"],
 		["kanji", "漢字桁", "156万"],

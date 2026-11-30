@@ -60,7 +60,22 @@ function compound(ladder: LadderUnit[]): Fmt {
 	};
 }
 
-//体系1つ分の選択肢と変換表を作る(個別単位 + _all)
+//_auto: 1以上になる一番大きい単位を1つだけ使う(例: 1.23 km)
+function auto_scale(ladder: LadderUnit[]): Fmt {
+	return function(canonical: number) {
+		const sorted = [...ladder].sort(function(a, b) { return b.factor - a.factor; });
+		for (const unit of sorted) {
+			if (canonical / unit.factor >= 1) {
+				return num(canonical / unit.factor) + " " + unit.label;
+			}
+		}
+		//一番小さい単位でも1未満なら最小単位で出す
+		const smallest = sorted[sorted.length - 1];
+		return num(canonical / smallest.factor) + " " + smallest.label;
+	};
+}
+
+//体系1つ分の選択肢と変換表を作る(個別単位 + _all + _auto)
 function build_group(prefix: string, group_name: string, ladder: LadderUnit[], options: UnitOption[], format: Record<string, Fmt>, all_ladder?: LadderUnit[]) {
 	for (const unit of ladder) {
 		const value = prefix + "_" + unit.key;
@@ -70,6 +85,9 @@ function build_group(prefix: string, group_name: string, ladder: LadderUnit[], o
 	const all_value = prefix + "_all";
 	options.push({ value: all_value, label: group_name + " (全部)" });
 	format[all_value] = compound(all_ladder ?? ladder);
+	const auto_value = prefix + "_auto";
+	options.push({ value: auto_value, label: group_name + " (自動)" });
+	format[auto_value] = auto_scale(all_ladder ?? ladder);
 }
 
 function make_def(column: string, name: string, sample: number, default_value: string, build: (options: UnitOption[], format: Record<string, Fmt>) => void): UnitSelectDef {
