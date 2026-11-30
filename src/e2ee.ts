@@ -3,6 +3,7 @@ import { ARGON2_PARAMS, gen_masterkey } from "./E2EE/masterkey";
 import { save_masterkey_with_passcode } from "./E2EE/passcode";
 import { get_user, init } from "./main";
 import { api_get, api_post_xml } from "./Tool/api";
+import { copy_text } from "./Tool/clipboard";
 import { encrypt, import_key } from "./Tool/encrypt";
 import type { GetVaultStatus, StandardAPIResult } from "./Type/api_type";
 
@@ -14,6 +15,7 @@ let mel = {
 			parent: document.getElementById("INITIAL_SETTING_INFO")! as HTMLDivElement,
 			passphrase: document.getElementById("INITIAL_SETTING_INFO_PASSPHRASE")! as HTMLInputElement,
 			dl: document.getElementById("INITIAL_SETTING_INFO_DL")! as HTMLButtonElement,
+			copy: document.getElementById("INITIAL_SETTING_INFO_COPY")! as HTMLButtonElement,
 			next: document.getElementById("INITIAL_SETTING_INFO_NEXT")! as HTMLButtonElement
 		},
 		passcode: {
@@ -51,6 +53,16 @@ window.addEventListener("load", async function() {
 
 				URL.revokeObjectURL(url);
 			}
+
+			mel.initial_setting.info.copy.onclick = async function() {
+				await copy_text(master_key.passphrase);
+
+				const before = mel.initial_setting.info.copy.textContent;
+				mel.initial_setting.info.copy.textContent = "コピーしました";
+				setTimeout(function() {
+					mel.initial_setting.info.copy.textContent = before;
+				}, 1500);
+			};
 
 			mel.initial_setting.info.next.onclick = async function() {
 				const q = await show_yes_no("パスフレーズをきちんと保存しましたか？");
