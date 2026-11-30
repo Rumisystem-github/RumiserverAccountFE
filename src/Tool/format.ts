@@ -59,7 +59,8 @@ export const format_select_list: FormatSelectDef[] = [
 		["seireki_birth", "西暦・生誕式", "2026年"],
 		["kouki", "皇紀", "2686年"],
 		["juche", "主体暦", "115年"],
-		["wareki", "和暦", "令和8年"]
+		["wareki", "和暦", "令和8年"],
+		["thai", "タイ太陽暦", "2569年"]
 	]),
 	make_def("日付", "DATE", "日付", "kanji", [
 		["kanji_zero", "00年00月00日", "2026年03月05日"],
