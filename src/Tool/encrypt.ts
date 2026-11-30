@@ -1,7 +1,7 @@
 export type encrypted = {
-	cipher: Uint8Array,
-	iv: Uint8Array,
-	tag: Uint8Array
+	cipher: Uint8Array<ArrayBuffer>,
+	iv: Uint8Array<ArrayBuffer>,
+	tag: Uint8Array<ArrayBuffer>
 };
 
 //IVの長さ(AES-GCMの標準は12バイト)
@@ -15,7 +15,7 @@ const TAG_LENGTH = 16;
  * @param plaintext 平文
  * @returns 暗号文・IV・認証タグ
  */
-export async function encrypt(key: CryptoKey, plaintext: Uint8Array): Promise<encrypted> {
+export async function encrypt(key: CryptoKey, plaintext: Uint8Array<ArrayBuffer>): Promise<encrypted> {
 	const iv = crypto.getRandomValues(new Uint8Array(IV_LENGTH));
 	const result = new Uint8Array(await crypto.subtle.encrypt(
 		{ name: "AES-GCM", iv: iv },
