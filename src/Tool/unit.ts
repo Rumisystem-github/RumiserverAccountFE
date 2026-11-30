@@ -35,36 +35,41 @@ function fixed(unit: LadderUnit): Fmt {
 	};
 }
 
-function auto(ladder: LadderUnit[]): Fmt {
+//_all: 体系の単位を大きい順に全部使って表す(例: 1km234m56cm7mm)
+function compound(ladder: LadderUnit[]): Fmt {
 	return function(canonical: number) {
-		let best: LadderUnit | null = null;
-		for (const unit of ladder) {
-			if (canonical / unit.factor >= 1 && (best == null || unit.factor > best.factor)) {
-				best = unit;
-			}
-		}
-		if (best == null) {
-			best = ladder[0];
-			for (const unit of ladder) {
-				if (unit.factor < best.factor) {
-					best = unit;
+		const sorted = [...ladder].sort(function(a, b) { return b.factor - a.factor; });
+		let remaining = canonical;
+		let result = "";
+		for (let i = 0; i < sorted.length; i++) {
+			const unit = sorted[i];
+			if (i == sorted.length - 1) {
+				//最小単位は余りをそのまま出す
+				if (Math.round(remaining / unit.factor * 100) / 100 != 0 || result == "") {
+					result += num(remaining / unit.factor) + unit.label;
+				}
+			} else {
+				const count = Math.floor(remaining / unit.factor + 1e-9);
+				if (count > 0) {
+					result += count.toLocaleString("ja-JP") + unit.label;
+					remaining -= count * unit.factor;
 				}
 			}
 		}
-		return num(canonical / best.factor) + " " + (best.full ?? best.label);
+		return result;
 	};
 }
 
 //体系1つ分の選択肢と変換表を作る(個別単位 + _all)
-function build_group(prefix: string, group_name: string, ladder: LadderUnit[], options: UnitOption[], format: Record<string, Fmt>) {
+function build_group(prefix: string, group_name: string, ladder: LadderUnit[], options: UnitOption[], format: Record<string, Fmt>, all_ladder?: LadderUnit[]) {
 	for (const unit of ladder) {
 		const value = prefix + "_" + unit.key;
 		options.push({ value: value, label: group_name + " (" + unit.label + ")" });
 		format[value] = fixed(unit);
 	}
 	const all_value = prefix + "_all";
-	options.push({ value: all_value, label: group_name + " (自動)" });
-	format[all_value] = auto(ladder);
+	options.push({ value: all_value, label: group_name + " (全部)" });
+	format[all_value] = compound(all_ladder ?? ladder);
 }
 
 function make_def(column: string, name: string, sample: number, default_value: string, build: (options: UnitOption[], format: Record<string, Fmt>) => void): UnitSelectDef {
@@ -89,9 +94,9 @@ const length_metric_jp: LadderUnit[] = [
 ];
 const shaku_in_mm = 10000 / 33;
 const length_kane: LadderUnit[] = [
-	{ key: "mou", label: "毛", factor: shaku_in_mm / 1000 },
-	{ key: "lin", label: "厘", factor: shaku_in_mm / 100 },
-	{ key: "bu", label: "分", factor: shaku_in_mm / 10 },
+	{ key: "mou", label: "毛", factor: shaku_in_mm / 10000 },
+	{ key: "lin", label: "厘", factor: shaku_in_mm / 1000 },
+	{ key: "bu", label: "分", factor: shaku_in_mm / 100 },
 	{ key: "sun", label: "寸", factor: shaku_in_mm / 10 },
 	{ key: "shaku", label: "尺", factor: shaku_in_mm },
 	{ key: "ken", label: "間", factor: shaku_in_mm * 6 },
@@ -286,7 +291,8 @@ export const unit_select_list: UnitSelectDef[] = [
 		build_group("yarpoun_uk", "ヤーポン・英", area_yarpoun, options, format);
 	}),
 	make_def("VOLUME", "体積", 12345, "metric_latin_all", function(options, format) {
-		build_group("metric_latin", "メートル法", volume_metric, options, format);
+		//_allではkLと同値のm³を除く(両方出すと二重になるため)
+		build_group("metric_latin", "メートル法", volume_metric, options, format, volume_metric.filter(function(u) { return u.key != "m3"; }));
 		build_group("shakkan", "尺貫法", volume_shakkan, options, format);
 		build_group("yarpoun_usa", "ヤーポン・米", volume_yarpoun_usa, options, format);
 		build_group("yarpoun_uk", "ヤーポン・英", volume_yarpoun_uk, options, format);
