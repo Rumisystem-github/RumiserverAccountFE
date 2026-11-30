@@ -93,17 +93,17 @@ window.addEventListener("load", async function() {
 	//単位の選択肢を作る
 	const unit_select_map: Record<string, HTMLSelectElement> = {};
 	for (const def of unit_select_list) {
-		const row = document.createElement("DIV");
+		const row = document.createElement("div");
 		row.className = "UNIT_ROW";
 
-		const name = document.createElement("SPAN");
+		const name = document.createElement("span");
 		name.className = "UNIT_NAME";
 		name.textContent = def.name;
 		row.appendChild(name);
 
-		const select = document.createElement("SELECT");
+		const select = document.createElement("select");
 		for (const option of def.options) {
-			const option_el = document.createElement("OPTION");
+			const option_el = document.createElement("option");
 			option_el.value = option.value;
 			option_el.textContent = option.label;
 			select.appendChild(option_el);
@@ -112,7 +112,7 @@ window.addEventListener("load", async function() {
 		row.appendChild(select);
 		unit_select_map[def.column] = select;
 
-		const sample = document.createElement("SPAN");
+		const sample = document.createElement("span");
 		sample.className = "UNIT_SAMPLE";
 		row.appendChild(sample);
 
