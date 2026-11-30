@@ -20,3 +20,8 @@ export type PostPrepareTotp = {
 	KEY_BASE32: string,
 	URL: string
 };
+
+export type GetVaultStatus = {
+	STATUS: boolean,
+	SETTINGED: boolean
+};
