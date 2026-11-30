@@ -15,6 +15,7 @@ let mel = {
 		editor: document.getElementById("HEADER_EDITOR")! as HTMLDivElement
 	},
 	user_name: document.getElementById("USER_NAME")! as HTMLInputElement,
+	user_description_view: document.getElementById("USER_DESCRIPTION_VIEW")! as HTMLDivElement,
 	user_description: document.getElementById("USER_DESCRIPTION")! as HTMLInputElement,
 	save_button: document.getElementById("USER_EDIT_SAVE")! as HTMLButtonElement
 };
@@ -27,6 +28,7 @@ window.addEventListener("load", async function() {
 	mel.user_name.value = get_user().NAME;
 	mel.user_name_view.textContent = get_user().NAME;
 	mel.user_description.value = get_user().DESCRIPTION;
+	mel.user_description_view.textContent = get_user().DESCRIPTION;
 
 	//ヘッダーをダブルクリックでヘッダー変更
 	mel.user_header.ondblclick = function() {
@@ -68,6 +70,20 @@ window.addEventListener("load", async function() {
 		if (e.key == "Enter") {
 			mel.user_name.blur();
 		}
+	}
+
+	//プロフィールをダブルクリックでプロフィール変更(入力欄に切り替える)
+	mel.user_description_view.ondblclick = function() {
+		mel.user_description_view.style.display = "none";
+		mel.user_description.style.display = "block";
+		mel.user_description.focus();
+	}
+
+	//入力欄から離れたら表示に戻す
+	mel.user_description.onblur = function() {
+		mel.user_description_view.textContent = mel.user_description.value;
+		mel.user_description.style.display = "none";
+		mel.user_description_view.style.display = "block";
 	}
 
 	mel.save_button.onclick = async function() {

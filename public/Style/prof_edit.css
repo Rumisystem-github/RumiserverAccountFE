@@ -49,6 +49,15 @@
 	margin-top: 15px;
 }
 
+.DESCRIPTION_VIEW{
+	min-height: 1.5em;
+
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+
+	cursor: pointer;
+}
+
 .USER > div .ICON{
 	width: calc(var(--USER_ICON_SIZE) + 10px);
 	height: calc(var(--USER_ICON_SIZE) + 10px);
