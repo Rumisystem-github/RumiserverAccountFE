@@ -1,14 +1,59 @@
+import { show_yes_no } from "webdialog";
 import { ARGON2_PARAMS, gen_masterkey } from "./E2EE/masterkey";
-import { init } from "./main";
+import { get_user, init } from "./main";
 import { api_get, api_post, api_post_xml } from "./Tool/api";
+import { encrypt, import_key } from "./Tool/encrypt";
 import type { GetVaultStatus, StandardAPIResult } from "./Type/api_type";
+
+let mel = {
+	initial_setting: {
+		parent: document.getElementById("INITIAL_SETTING")! as HTMLDivElement,
+		wait: document.getElementById("INITIAL_SETTING_WAIT")! as HTMLDivElement,
+		info: {
+			parent: document.getElementById("INITIAL_SETTING_INFO")! as HTMLDivElement,
+			passphrase: document.getElementById("INITIAL_SETTING_INFO_PASSPHRASE")! as HTMLInputElement,
+			dl: document.getElementById("INITIAL_SETTING_INFO_DL")! as HTMLButtonElement,
+			next: document.getElementById("INITIAL_SETTING_INFO_NEXT")! as HTMLButtonElement
+		}
+	}
+};
 
 window.addEventListener("load", async function() {
 	await init();
 
 	if (await is_vault_settinged() == false) {
-		const master_key = await gen_masterkey();
-		await regist_masterkey_salt(master_key.salt);
+		mel.initial_setting.parent.style.display = "block";
+
+		(async function() {
+			const master_key = await gen_masterkey();
+
+			mel.initial_setting.wait.style.display = "none";
+			mel.initial_setting.info.parent.style.display = "block";
+
+			mel.initial_setting.info.passphrase.value = master_key.passphrase;
+			mel.initial_setting.info.dl.onclick = function() {
+				const text = `るみさーばー金庫システム\n\nパスフレーズ↓\n${master_key.passphrase}\n`;
+				const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+				const url = URL.createObjectURL(blob);
+				const a = document.createElement("a");
+				a.href = url;
+				a.download = "るみさーばー金庫システム.txt";
+				a.click();
+
+				URL.revokeObjectURL(url);
+			}
+
+			mel.initial_setting.info.next.onclick = async function() {
+				//TODO:任意でパスコード設定画面を出す
+				//パスコードからKDFし、AES鍵を作ってその鍵でマスター鍵を保存する。
+				//任意なので、拒否もできる。
+
+				// const q = await show_yes_no("パスフレーズをきちんと保存しましたか？");
+				// if (q == false) return;
+
+				// await regist_masterkey_salt(master_key.key, master_key.salt);
+			};
+		})();
 	}
 });
 
@@ -20,19 +65,22 @@ async function is_vault_settinged(): Promise<boolean> {
 	return result.SETTINGED;
 }
 
-async function regist_masterkey_salt(salt: Uint8Array) {
-	
+async function regist_masterkey_salt(master_key: Uint8Array, salt: Uint8Array) {
+	const check_encrypted = await encrypt((await import_key(master_key)), new TextEncoder().encode(get_user().ID));
 
-	let result = await api_post_xml<StandardAPIResult>("/api/vault", {
-		SALT: salt.toBase64(),
-		ALGORITHM: "ARGON2ID",
-		VERSION: 1,
-		MEMORY: ARGON2_PARAMS.memorySize,
-		ITERATION: ARGON2_PARAMS.iterations,
-		PARALLELISM: ARGON2_PARAMS.parallelism
-	});
+	// let result = await api_post_xml<StandardAPIResult>("/api/vault", {
+	// 	SALT: salt.toBase64(),
+	// 	ALGORITHM: "ARGON2ID",
+	// 	VERSION: 1,
+	// 	MEMORY: ARGON2_PARAMS.memorySize,
+	// 	ITERATION: ARGON2_PARAMS.iterations,
+	// 	PARALLELISM: ARGON2_PARAMS.parallelism,
+	// 	CHECK_CIPHER: check_encrypted.cipher.toBase64(),
+	// 	CHECK_IV: check_encrypted.iv.toBase64(),
+	// 	CHECK_TAG: check_encrypted.tag.toBase64()
+	// });
 
-	if (result.STATUS == false) {
-		throw new Error("失敗！");
-	}
+	// if (result.STATUS == false) {
+	// 	throw new Error("失敗！");
+	// }
 }
