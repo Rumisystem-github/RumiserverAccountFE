@@ -10,6 +10,15 @@ const IV_LENGTH = 12;
 const TAG_LENGTH = 16;
 
 /**
+ * マスターキーのバイト列からAES-GCM用の鍵を作る
+ * @param master_key 鍵のバイト列(32バイトでAES-256)
+ * @returns encrypt/decryptに渡す鍵
+ */
+export async function import_key(master_key: Uint8Array<ArrayBuffer>): Promise<CryptoKey> {
+	return await crypto.subtle.importKey("raw", master_key, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+}
+
+/**
  * AES-GCMで暗号化する
  * @param key importKeyで作ったAES鍵
  * @param plaintext 平文
