@@ -322,7 +322,7 @@ export const unit_select_list: UnitSelectDef[] = [
 		options.push({ value: "yarpoun_inhg", label: "ヤーポン (inHg)" });
 		format["yarpoun_inhg"] = fixed({ key: "inhg", label: "inHg", factor: 3386.389 });
 	}),
-	make_def("WIND_SPEED", "風速", 1234, "metric_latin_all", function(options, format) {
+	make_def("WIND_SPEED", "風速", 1234, "knot", function(options, format) {
 		build_group("metric_latin", "メートル法", speed_metric, options, format);
 		options.push({ value: "yarpoun_mph", label: "ヤーポン (mph)" });
 		format["yarpoun_mph"] = fixed(mph_unit);
@@ -340,7 +340,7 @@ export const unit_select_list: UnitSelectDef[] = [
 			return "風力" + b;
 		};
 	}),
-	make_def("DATASIZE", "データサイズ", 123456789, "si_all", function(options, format) {
+	make_def("DATASIZE", "データサイズ", 123456789, "iec_auto", function(options, format) {
 		build_group("si", "10進接頭辞", data_si, options, format);
 		build_group("iec", "2進接頭辞", data_iec, options, format);
 	})
