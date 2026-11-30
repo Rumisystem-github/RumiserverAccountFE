@@ -2,6 +2,7 @@
 //値はBEのenum名そのまま(DBのVarchar列に保存される)
 
 import type { UnitOption } from "./unit";
+import { ruby_html } from "./ruby";
 
 export type FormatSelectDef = {
 	column: string;
@@ -72,8 +73,8 @@ export const format_select_list: FormatSelectDef[] = [
 		["monday", "月曜始まり", "月 火 水 木 金 土 日"]
 	]),
 	make_def("RUBY", "ルビ表示", "show", [
-		["show", "表示する", "漢字(かんじ)"],
-		["hide", "表示しない", "漢字"]
+		["show", "表示する", ruby_html("漢字", "かんじ", "show")],
+		["hide", "表示しない", ruby_html("漢字", "かんじ", "hide")]
 	]),
 	make_def("NIGHT", "深夜表記", "normal", [
 		["normal", "通常", "午前1時30分"],

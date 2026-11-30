@@ -122,7 +122,7 @@ window.addEventListener("load", async function() {
 		row.appendChild(sample);
 
 		const update_sample = function() {
-			sample.textContent = "→ " + def.format[select.value](def.sample);
+			sample.innerHTML = "→ " + def.format[select.value](def.sample);
 		};
 		select.onchange = update_sample;
 		update_sample();
@@ -157,7 +157,7 @@ window.addEventListener("load", async function() {
 		row.appendChild(sample);
 
 		const update_sample = function() {
-			sample.textContent = "→ " + def.format[select.value]();
+			sample.innerHTML = "→ " + def.format[select.value]();
 		};
 		select.onchange = update_sample;
 		update_sample();
