@@ -78,6 +78,30 @@
 			</DIV>
 		</DIV>
 
+		<!--TOTP設定画面(必須・設定済みなら出ない)-->
+		<DIV ID="STEP_TOTP" STYLE="display: none;">
+			<DIV CLASS="PLATE">
+				<H1>二段階認証の設定</H1>
+				<P>セキュリティのため、二段階認証(TOTP)の設定が必須です。認証アプリでQRコードを読み取り、出てきたコードを入力してください。</P>
+			</DIV>
+
+			<DIV CLASS="PLATE">
+				<DIV ID="TOTP_PREPARE">
+					<BUTTON ID="TOTP_SETTING">設定する</BUTTON>
+				</DIV>
+				<DIV ID="TOTP_FINAL" STYLE="display: none;">
+					<A ID="TOTP_URL"><IMG ID="TOTP_QR" STYLE="width: 256px;"></A>
+					<BR>
+					<INPUT TYPE="text" ID="TOTP_KEY" readonly>
+					<BR>
+					<INPUT TYPE="text" ID="TOTP_CODE" PLACEHOLDER="TOTPコードを">
+					<DIV CLASS="DONE_ROW">
+						<BUTTON ID="TOTP_DONE">完了</BUTTON>
+					</DIV>
+				</DIV>
+			</DIV>
+		</DIV>
+
 		<!--アイコン編集画面-->
 		<DIV CLASS="DIALOG_BG" ID="ICON_EDITOR_BG" STYLE="display: none;"></DIV>
 		<DIV CLASS="PLATE XY_CENTER EDITOR ICON_EDITOR" ID="ICON_EDITOR" STYLE="display: none;">

@@ -1,14 +1,24 @@
 import { show_dialog } from "webdialog";
 import { get_user, init } from "./main";
-import { api_get, api_patch_xml } from "./Tool/api";
+import { api_get, api_patch_xml, api_post_xml } from "./Tool/api";
 import { unit_select_list } from "./Tool/unit";
 import { format_select_list, date_preview } from "./Tool/format";
-import type { StandardAPIResult } from "./Type/api_type";
+import type { GetTotp, PostPrepareTotp, StandardAPIResult } from "./Type/api_type";
+import { Qrean } from "qrean";
 let mel = {
 	step_welcome: document.getElementById("STEP_WELCOME")! as HTMLDivElement,
 	step_profile: document.getElementById("STEP_PROFILE")! as HTMLDivElement,
 	step_unit: document.getElementById("STEP_UNIT")! as HTMLDivElement,
 	step_format: document.getElementById("STEP_FORMAT")! as HTMLDivElement,
+	step_totp: document.getElementById("STEP_TOTP")! as HTMLDivElement,
+	totp_prepare: document.getElementById("TOTP_PREPARE")! as HTMLDivElement,
+	totp_setting: document.getElementById("TOTP_SETTING")! as HTMLButtonElement,
+	totp_final: document.getElementById("TOTP_FINAL")! as HTMLDivElement,
+	totp_url: document.getElementById("TOTP_URL")! as HTMLAnchorElement,
+	totp_qr: document.getElementById("TOTP_QR")! as HTMLImageElement,
+	totp_key: document.getElementById("TOTP_KEY")! as HTMLInputElement,
+	totp_code: document.getElementById("TOTP_CODE")! as HTMLInputElement,
+	totp_done: document.getElementById("TOTP_DONE")! as HTMLButtonElement,
 	welcome_next: document.getElementById("WELCOME_NEXT")! as HTMLButtonElement,
 	user_icon: document.getElementById("USER_ICON")! as HTMLImageElement,
 	user_header: document.getElementById("USER_HEADER")! as HTMLImageElement,
@@ -243,7 +253,14 @@ window.addEventListener("load", async function() {
 		mel.step_unit.style.display = "block";
 	}
 
-	//完了でフォーマットを保存してダッシュボードへ
+	//TOTPが設定済みか確認しておく(設定済みならTOTP設定画面はスキップ)
+	let totp_settinged = false;
+	try {
+		const totp_status = await api_get<GetTotp>("/api/secure/totp");
+		totp_settinged = totp_status.SETTINGED;
+	} catch {}
+
+	//完了でフォーマットを保存して、TOTP設定画面(設定済みならダッシュボード)へ
 	mel.format_done.onclick = async function() {
 		const body: Record<string, string> = {};
 		for (const def of format_select_list) {
@@ -253,6 +270,59 @@ window.addEventListener("load", async function() {
 		try {
 			const result = await api_patch_xml<StandardAPIResult>("/api/user/self/format", body);
 			if (result.STATUS == false) {
+				show_dialog("エラー");
+				return;
+			}
+		} catch {
+			show_dialog("エラー");
+			return;
+		}
+
+		if (totp_settinged) {
+			window.location.href = "/dashboard.html";
+			return;
+		}
+		mel.step_format.style.display = "none";
+		mel.step_totp.style.display = "block";
+	}
+
+	//TOTP設定開始: キーを発行してQRコードを出す
+	mel.totp_setting.onclick = async function() {
+		let totp_prepare: PostPrepareTotp;
+		try {
+			totp_prepare = await api_post_xml<PostPrepareTotp>("/api/secure/totp", {});
+			if (totp_prepare.STATUS == false) {
+				show_dialog("エラー");
+				return;
+			}
+		} catch {
+			show_dialog("エラー");
+			return;
+		}
+
+		mel.totp_prepare.style.display = "none";
+		mel.totp_final.style.display = "block";
+
+		mel.totp_url.href = totp_prepare.URL;
+		mel.totp_key.value = totp_prepare.KEY_BASE32;
+
+		//QR
+		const qrean = new Qrean();
+		const img = await qrean.encode(totp_prepare.URL) as any;
+		const qr_canvas = document.createElement("canvas");
+		qr_canvas.width = img.width;
+		qr_canvas.height = img.height;
+		const ctx = qr_canvas.getContext("2d")!;
+		ctx.putImageData(new ImageData(img.data, img.width, img.height), 0, 0);
+
+		mel.totp_qr.src = qr_canvas.toDataURL("image/png");
+	}
+
+	//TOTP設定完了: コードを検証してダッシュボードへ(必須なので戻る道はない)
+	mel.totp_done.onclick = async function() {
+		try {
+			const totp_final = await api_post_xml<PostPrepareTotp>("/api/secure/totp", { CODE: mel.totp_code.value });
+			if (totp_final.STATUS == false) {
 				show_dialog("エラー");
 				return;
 			}
