@@ -130,9 +130,21 @@ window.addEventListener("load", async function() {
 		mel.unit_list.appendChild(row);
 	}
 
-	//フォーマットの選択肢を作る
+	//フォーマットの選択肢を作る(グループごとにFIELDSETでまとめる)
 	const format_select_map: Record<string, HTMLSelectElement> = {};
+	const format_row_map: Record<string, HTMLDivElement> = {};
+	let current_group: string | null = null;
+	let current_fieldset: HTMLFieldSetElement | null = null;
 	for (const def of format_select_list) {
+		if (def.group != current_group) {
+			current_group = def.group;
+			current_fieldset = document.createElement("fieldset");
+			const legend = document.createElement("legend");
+			legend.textContent = def.group;
+			current_fieldset.appendChild(legend);
+			mel.format_list.appendChild(current_fieldset);
+		}
+
 		const row = document.createElement("div");
 		row.className = "UNIT_ROW";
 
@@ -151,6 +163,7 @@ window.addEventListener("load", async function() {
 		select.value = def.default_value;
 		row.appendChild(select);
 		format_select_map[def.column] = select;
+		format_row_map[def.column] = row;
 
 		const sample = document.createElement("span");
 		sample.className = "UNIT_SAMPLE";
@@ -162,8 +175,18 @@ window.addEventListener("load", async function() {
 		select.onchange = update_sample;
 		update_sample();
 
-		mel.format_list.appendChild(row);
+		current_fieldset!.appendChild(row);
 	}
+
+	//深夜表記は24時間表記のときだけ選べる
+	const update_night = function() {
+		const ampm = format_select_map["TIME_AMPM"].value;
+		const is_24h = ampm == "jp_24" || ampm == "en_24";
+		format_select_map["NIGHT"].disabled = is_24h == false;
+		format_row_map["NIGHT"].style.opacity = is_24h ? "" : "0.5";
+	};
+	format_select_map["TIME_AMPM"].addEventListener("change", update_night);
+	update_night();
 
 	//開いたときに今の設定をGETでロードする(取れなければデフォルトのまま)
 	try {

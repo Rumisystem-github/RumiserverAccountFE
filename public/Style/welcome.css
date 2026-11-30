@@ -36,3 +36,15 @@
 .UNIT_ROW .UNIT_SAMPLE{
 	color: gray;
 }
+
+#FORMAT_LIST FIELDSET{
+	border: 1px solid gray;
+	border-radius: 8px;
+	margin-top: 12px;
+	padding: 2px 12px 10px;
+}
+
+#FORMAT_LIST LEGEND{
+	padding: 0 6px;
+	font-weight: bold;
+}
