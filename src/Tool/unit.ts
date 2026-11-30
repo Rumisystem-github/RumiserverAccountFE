@@ -270,7 +270,7 @@ const data_iec: LadderUnit[] = [
 const beaufort_border = [0.3, 1.6, 3.4, 5.5, 8.0, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7];
 
 export const unit_select_list: UnitSelectDef[] = [
-	make_def("LENGTH", "長さ", 1234567, "metric_latin_all", function(options, format) {
+	make_def("LENGTH", "長さ", 1234567, "metric_latin_auto", function(options, format) {
 		build_group("metric_latin", "メートル法", length_metric, options, format);
 		build_group("metric_jp", "メートル法・漢字", length_metric_jp, options, format);
 		build_group("shakkan_kane", "尺貫法・曲尺", length_kane, options, format);
@@ -278,7 +278,7 @@ export const unit_select_list: UnitSelectDef[] = [
 		build_group("yarpoun_usa", "ヤーポン・米", length_yarpoun, options, format);
 		build_group("yarpoun_uk", "ヤーポン・英", length_yarpoun, options, format);
 	}),
-	make_def("MASS", "重さ", 54321, "metric_latin_all", function(options, format) {
+	make_def("MASS", "重さ", 54321, "metric_latin_auto", function(options, format) {
 		build_group("metric_latin", "メートル法", mass_metric, options, format);
 		build_group("metric_jp", "メートル法・漢字", mass_metric_jp, options, format);
 		build_group("shakkan", "尺貫法", mass_shakkan, options, format);
@@ -295,27 +295,27 @@ export const unit_select_list: UnitSelectDef[] = [
 		options.push({ value: "rankine", label: "ランキン (°R)" });
 		format["rankine"] = function(ck) { return num(ck / 100 * 9 / 5) + " °R"; };
 	}),
-	make_def("SPEED", "速度", 1234, "metric_latin_all", function(options, format) {
+	make_def("SPEED", "速度", 1234, "metric_latin_auto", function(options, format) {
 		build_group("metric_latin", "メートル法", speed_metric, options, format);
 		options.push({ value: "yarpoun_mph", label: "ヤーポン (mph)" });
 		format["yarpoun_mph"] = fixed(mph_unit);
 		options.push({ value: "knot", label: "ノット (kn)" });
 		format["knot"] = fixed(knot_unit);
 	}),
-	make_def("AREA", "面積", 330580, "metric_latin_all", function(options, format) {
+	make_def("AREA", "面積", 330580, "metric_latin_auto", function(options, format) {
 		build_group("metric_latin", "メートル法", area_metric, options, format);
 		build_group("shakkan", "尺貫法", area_shakkan, options, format);
 		build_group("yarpoun_usa", "ヤーポン・米", area_yarpoun, options, format);
 		build_group("yarpoun_uk", "ヤーポン・英", area_yarpoun, options, format);
 	}),
-	make_def("VOLUME", "体積", 12345, "metric_latin_all", function(options, format) {
+	make_def("VOLUME", "体積", 12345, "metric_latin_auto", function(options, format) {
 		//_allではkLと同値のm³を除く(両方出すと二重になるため)
 		build_group("metric_latin", "メートル法", volume_metric, options, format, volume_metric.filter(function(u) { return u.key != "m3"; }));
 		build_group("shakkan", "尺貫法", volume_shakkan, options, format);
 		build_group("yarpoun_usa", "ヤーポン・米", volume_yarpoun_usa, options, format);
 		build_group("yarpoun_uk", "ヤーポン・英", volume_yarpoun_uk, options, format);
 	}),
-	make_def("PRESSURE", "気圧", 101325, "metric_latin_all", function(options, format) {
+	make_def("PRESSURE", "気圧", 101325, "metric_latin_auto", function(options, format) {
 		build_group("metric_latin", "メートル法", pressure_metric, options, format);
 		options.push({ value: "yarpoun_psi", label: "ヤーポン (psi)" });
 		format["yarpoun_psi"] = fixed({ key: "psi", label: "psi", factor: 6894.757293168 });
