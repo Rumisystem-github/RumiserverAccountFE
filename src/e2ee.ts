@@ -8,6 +8,7 @@ import { encrypt, import_key } from "./Tool/encrypt";
 import type { GetVaultStatus, StandardAPIResult } from "./Type/api_type";
 
 let mel = {
+	settinged: document.getElementById("VAULT_SETTINGED")! as HTMLDivElement,
 	initial_setting: {
 		parent: document.getElementById("INITIAL_SETTING")! as HTMLDivElement,
 		wait: document.getElementById("INITIAL_SETTING_WAIT")! as HTMLDivElement,
@@ -32,7 +33,9 @@ let mel = {
 window.addEventListener("load", async function() {
 	await init();
 
-	if (await is_vault_settinged() == false) {
+	if (await is_vault_settinged()) {
+		mel.settinged.style.display = "block";
+	} else {
 		mel.initial_setting.parent.style.display = "block";
 
 		(async function() {
