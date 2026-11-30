@@ -47,6 +47,7 @@
 
 .FIELD{
 	margin-top: 15px;
+	margin-left: calc(var(--USER_ICON_SIZE) + (10px * 2));
 }
 
 .DESCRIPTION_VIEW{

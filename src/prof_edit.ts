@@ -27,7 +27,7 @@ window.addEventListener("load", async function() {
 	mel.user_name.value = get_user().NAME;
 	mel.user_name_view.textContent = get_user().NAME;
 	mel.user_description.value = get_user().DESCRIPTION;
-	mel.user_description_view.textContent = get_user().DESCRIPTION;
+	set_description_view();
 
 	//ヘッダーをダブルクリックでヘッダー変更
 	mel.user_header.ondblclick = function() {
@@ -77,7 +77,9 @@ window.addEventListener("load", async function() {
 	}
 
 	//プロフィールをダブルクリックでプロフィール変更(入力欄に切り替える)
+	let description_before = "";
 	mel.user_description_view.ondblclick = function() {
+		description_before = mel.user_description.value;
 		mel.user_description_view.style.display = "none";
 		mel.user_description.style.display = "block";
 		mel.user_description.focus();
@@ -85,13 +87,22 @@ window.addEventListener("load", async function() {
 
 	//入力欄から離れたら表示に戻し、変わっていたら保存する
 	mel.user_description.onblur = async function() {
-		const changed = mel.user_description.value != mel.user_description_view.textContent;
-		mel.user_description_view.textContent = mel.user_description.value;
+		const changed = mel.user_description.value != description_before;
+		set_description_view();
 		mel.user_description.style.display = "none";
 		mel.user_description_view.style.display = "block";
 
 		if (changed) {
 			await save();
+		}
+	}
+
+	//プロフィールの表示を更新する(空なら「プロフィールなし」と出す。空だとダブルクリックできないため)
+	function set_description_view() {
+		if (mel.user_description.value == "") {
+			mel.user_description_view.textContent = "プロフィールなし";
+		} else {
+			mel.user_description_view.textContent = mel.user_description.value;
 		}
 	}
 });
