@@ -25,3 +25,12 @@ export type GetVaultStatus = {
 	STATUS: boolean,
 	SETTINGED: boolean
 };
+export type PostReset = {
+	STATUS: boolean,
+	TOTP_REQUIRED: boolean
+};
+
+export type GetReset = {
+	STATUS: boolean,
+	PASSWORD: string
+};
