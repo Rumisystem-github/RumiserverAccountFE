@@ -34,3 +34,8 @@ export type GetReset = {
 	STATUS: boolean,
 	PASSWORD: string
 };
+
+export type PostPassword = {
+	STATUS: boolean,
+	PASSWORD: string
+};

@@ -15,13 +15,17 @@
 			<H2>パスワード</H2>
 			<BUTTON ID="PASSWORD_CHANGE">パスワードを変更する</BUTTON>
 			<DIV ID="PASSWORD_FORM" STYLE="display: none;">
+				新しいパスワードはサーバーが生成します。今のパスワードを入力してください。
 				<INPUT TYPE="password" ID="PASSWORD_CURRENT" PLACEHOLDER="今のパスワード">
-				<INPUT TYPE="password" ID="PASSWORD_NEW" PLACEHOLDER="新しいパスワード">
-				<INPUT TYPE="password" ID="PASSWORD_NEW2" PLACEHOLDER="新しいパスワード(確認)">
 				<BUTTON ID="PASSWORD_CHANGE_DO">変更する</BUTTON>
 			</DIV>
 			<DIV ID="PASSWORD_DONE" STYLE="display: none;">
-				パスワードを変更しました！
+				パスワードを変更しました。新しいパスワードはこれです。
+				<INPUT TYPE="text" ID="PASSWORD_GENERATED" readonly>
+				<BUTTON ID="PASSWORD_COPY">コピー</BUTTON>
+				<DIV STYLE="background-color: red;">
+					このパスワードは一度しか表示されません。必ず保存してください。
+				</DIV>
 			</DIV>
 
 			<H2>2段階認証</H2>

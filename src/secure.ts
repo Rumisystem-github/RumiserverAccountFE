@@ -1,7 +1,8 @@
 import { show_dialog, show_yes_no } from "webdialog";
 import { init } from "./main";
 import { api_get, api_post_xml } from "./Tool/api";
-import type { GetTotp, PostPrepareTotp, StandardAPIResult } from "./Type/api_type";
+import { copy_text } from "./Tool/clipboard";
+import type { GetTotp, PostPassword, PostPrepareTotp } from "./Type/api_type";
 import { Qrean } from "qrean";
 
 let mel = {
@@ -28,10 +29,10 @@ let mel = {
 		change_button: document.getElementById("PASSWORD_CHANGE")! as HTMLButtonElement,
 		form: document.getElementById("PASSWORD_FORM")! as HTMLDivElement,
 		current: document.getElementById("PASSWORD_CURRENT")! as HTMLInputElement,
-		new: document.getElementById("PASSWORD_NEW")! as HTMLInputElement,
-		new2: document.getElementById("PASSWORD_NEW2")! as HTMLInputElement,
 		do_button: document.getElementById("PASSWORD_CHANGE_DO")! as HTMLButtonElement,
-		done: document.getElementById("PASSWORD_DONE")! as HTMLDivElement
+		done: document.getElementById("PASSWORD_DONE")! as HTMLDivElement,
+		generated: document.getElementById("PASSWORD_GENERATED")! as HTMLInputElement,
+		copy_button: document.getElementById("PASSWORD_COPY")! as HTMLButtonElement
 	}
 };
 
@@ -95,35 +96,27 @@ window.addEventListener("load", async function() {
 	};
 
 	async function change_password() {
-		if (mel.password.current.value == "" || mel.password.new.value == "") {
-			show_dialog("パスワードを入力してください");
-			return;
-		}
-		if (mel.password.new.value != mel.password.new2.value) {
-			show_dialog("新しいパスワードが一致しません");
+		if (mel.password.current.value == "") {
+			show_dialog("今のパスワードを入力してください");
 			return;
 		}
 
 		mel.password.current.disabled = true;
-		mel.password.new.disabled = true;
-		mel.password.new2.disabled = true;
 		mel.password.do_button.disabled = true;
 		try {
-			const result = await api_post_xml<StandardAPIResult>("/api/secure/password", {
-				CURRENT_PASSWORD: mel.password.current.value,
-				NEW_PASSWORD: mel.password.new.value
+			const result = await api_post_xml<PostPassword>("/api/secure/password", {
+				CURRENT_PASSWORD: mel.password.current.value
 			});
 			if (result.STATUS == false) {
 				show_dialog("今のパスワードが違います");
 				return;
 			}
 
+			mel.password.generated.value = result.PASSWORD;
 			mel.password.form.style.display = "none";
 			mel.password.done.style.display = "block";
 		} finally {
 			mel.password.current.disabled = false;
-			mel.password.new.disabled = false;
-			mel.password.new2.disabled = false;
 			mel.password.do_button.disabled = false;
 		}
 	}
@@ -132,10 +125,13 @@ window.addEventListener("load", async function() {
 	mel.password.current.onkeydown = function(e) {
 		if (e.key === "Enter") change_password();
 	};
-	mel.password.new.onkeydown = function(e) {
-		if (e.key === "Enter") change_password();
-	};
-	mel.password.new2.onkeydown = function(e) {
-		if (e.key === "Enter") change_password();
+
+	mel.password.copy_button.onclick = async function() {
+		await copy_text(mel.password.generated.value);
+
+		mel.password.copy_button.textContent = "コピーしました";
+		setTimeout(function() {
+			mel.password.copy_button.textContent = "コピー";
+		}, 1500);
 	};
 });
