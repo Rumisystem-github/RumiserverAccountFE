@@ -1,5 +1,6 @@
 import { XMLBuilder, XMLParser } from "fast-xml-parser";
 import { tokenkey_regist } from "./Tool/Tokenkey";
+import { show_dialog } from "webdialog";
 
 const redirect_table: Record<string, string> = {
 	"ilanes": "https://ilanes.rumiserver.com/",
@@ -119,6 +120,12 @@ async function login() {
 
 	const xml_parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_" });
 	const result = xml_parser.parse(await ajax.text())["RESULT"];
+
+	if (ajax.status >= 500) {
+		show_dialog("サーバーエラー");
+		init();
+		return;
+	}
 
 	if (result.STATUS == false) {
 		mel.error.innerHTML = `ログイン失敗！<A HREF="/login_issue/">もう無理だ</A>`;
