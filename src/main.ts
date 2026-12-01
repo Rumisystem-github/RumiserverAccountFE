@@ -19,6 +19,10 @@ async function login() {
 	}
 
 	const login_result = await api_get<GetSessionSelf>("/api/session/self");
+	if (login_result.STATUS == false) {
+		window.location.href = "/login.html";
+		return;
+	}
 	user = login_result.USER as User;
 }
 
