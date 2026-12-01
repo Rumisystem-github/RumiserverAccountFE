@@ -1,7 +1,7 @@
 import { show_dialog, show_yes_no } from "webdialog";
 import { init } from "./main";
 import { api_get, api_post_xml } from "./Tool/api";
-import type { GetTotp, PostPrepareTotp } from "./Type/api_type";
+import type { GetTotp, PostPrepareTotp, StandardAPIResult } from "./Type/api_type";
 import { Qrean } from "qrean";
 
 let mel = {
@@ -23,6 +23,15 @@ let mel = {
 			next_button: document.getElementById("TOTP_SETTING_FINAL_NEXT")! as HTMLButtonElement
 		},
 		delete_button: document.getElementById("TOTP_DELETE")! as HTMLButtonElement
+	},
+	password: {
+		change_button: document.getElementById("PASSWORD_CHANGE")! as HTMLButtonElement,
+		form: document.getElementById("PASSWORD_FORM")! as HTMLDivElement,
+		current: document.getElementById("PASSWORD_CURRENT")! as HTMLInputElement,
+		new: document.getElementById("PASSWORD_NEW")! as HTMLInputElement,
+		new2: document.getElementById("PASSWORD_NEW2")! as HTMLInputElement,
+		do_button: document.getElementById("PASSWORD_CHANGE_DO")! as HTMLButtonElement,
+		done: document.getElementById("PASSWORD_DONE")! as HTMLDivElement
 	}
 };
 
@@ -78,4 +87,55 @@ window.addEventListener("load", async function() {
 			show_dialog("//TODO: 実装する");
 		}
 	}
+
+	mel.password.change_button.onclick = function() {
+		mel.password.change_button.style.display = "none";
+		mel.password.form.style.display = "block";
+		mel.password.current.focus();
+	};
+
+	async function change_password() {
+		if (mel.password.current.value == "" || mel.password.new.value == "") {
+			show_dialog("パスワードを入力してください");
+			return;
+		}
+		if (mel.password.new.value != mel.password.new2.value) {
+			show_dialog("新しいパスワードが一致しません");
+			return;
+		}
+
+		mel.password.current.disabled = true;
+		mel.password.new.disabled = true;
+		mel.password.new2.disabled = true;
+		mel.password.do_button.disabled = true;
+		try {
+			const result = await api_post_xml<StandardAPIResult>("/api/secure/password", {
+				CURRENT_PASSWORD: mel.password.current.value,
+				NEW_PASSWORD: mel.password.new.value
+			});
+			if (result.STATUS == false) {
+				show_dialog("今のパスワードが違います");
+				return;
+			}
+
+			mel.password.form.style.display = "none";
+			mel.password.done.style.display = "block";
+		} finally {
+			mel.password.current.disabled = false;
+			mel.password.new.disabled = false;
+			mel.password.new2.disabled = false;
+			mel.password.do_button.disabled = false;
+		}
+	}
+
+	mel.password.do_button.onclick = change_password;
+	mel.password.current.onkeydown = function(e) {
+		if (e.key === "Enter") change_password();
+	};
+	mel.password.new.onkeydown = function(e) {
+		if (e.key === "Enter") change_password();
+	};
+	mel.password.new2.onkeydown = function(e) {
+		if (e.key === "Enter") change_password();
+	};
 });

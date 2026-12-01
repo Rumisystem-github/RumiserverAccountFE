@@ -13,7 +13,16 @@
 			るみさーばーアカウントのセキュリティ設定です。
 
 			<H2>パスワード</H2>
-			<BUTTON>パスワードを変更する</BUTTON>
+			<BUTTON ID="PASSWORD_CHANGE">パスワードを変更する</BUTTON>
+			<DIV ID="PASSWORD_FORM" STYLE="display: none;">
+				<INPUT TYPE="password" ID="PASSWORD_CURRENT" PLACEHOLDER="今のパスワード">
+				<INPUT TYPE="password" ID="PASSWORD_NEW" PLACEHOLDER="新しいパスワード">
+				<INPUT TYPE="password" ID="PASSWORD_NEW2" PLACEHOLDER="新しいパスワード(確認)">
+				<BUTTON ID="PASSWORD_CHANGE_DO">変更する</BUTTON>
+			</DIV>
+			<DIV ID="PASSWORD_DONE" STYLE="display: none;">
+				パスワードを変更しました！
+			</DIV>
 
 			<H2>2段階認証</H2>
 			<DIV>
