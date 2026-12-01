@@ -25,6 +25,7 @@ let mel = {
 };
 
 let uid: string = "";
+let processing: boolean = false;
 
 window.addEventListener("load", async function() {
 	dialog_disable_default_css();
@@ -36,13 +37,42 @@ window.addEventListener("load", async function() {
 		return;
 	}
 
-	mel.send_button.onclick = async function() {
-		uid = mel.uid.value.trim();
-		if (uid == "") {
-			show_dialog("ユーザーIDを入力してください");
-			return;
-		}
+	mel.uid.focus();
 
+	mel.send_button.onclick = start_reset;
+	mel.uid.onkeydown = function(e) {
+		if (e.key === "Enter") start_reset();
+	};
+
+	mel.totp_send_button.onclick = send_totp;
+	mel.totp_code.onkeydown = function(e) {
+		if (e.key === "Enter") send_totp();
+	};
+
+	mel.totp_skip_button.onclick = skip_totp;
+});
+
+//処理中は入力とボタンを全部押せなくする
+function set_processing(value: boolean) {
+	processing = value;
+	mel.uid.disabled = value;
+	mel.send_button.disabled = value;
+	mel.totp_code.disabled = value;
+	mel.totp_send_button.disabled = value;
+	mel.totp_skip_button.disabled = value;
+}
+
+async function start_reset() {
+	if (processing) return;
+
+	uid = mel.uid.value.trim();
+	if (uid == "") {
+		show_dialog("ユーザーIDを入力してください");
+		return;
+	}
+
+	set_processing(true);
+	try {
 		await tokenkey_regist();
 		const result = await api_post_xml<PostReset>("/api/secure/reset", { UID: uid });
 		if (result.STATUS == false) {
@@ -52,18 +82,26 @@ window.addEventListener("load", async function() {
 
 		if (result.TOTP_REQUIRED) {
 			mel.totp.style.display = "block";
+			mel.totp_code.focus();
 		} else {
 			show_sent();
 		}
-	};
+	} finally {
+		set_processing(false);
+	}
+}
 
-	mel.totp_send_button.onclick = async function() {
-		const code = mel.totp_code.value.trim();
-		if (code == "") {
-			show_dialog("TOTPコードを入力してください");
-			return;
-		}
+async function send_totp() {
+	if (processing) return;
 
+	const code = mel.totp_code.value.trim();
+	if (code == "") {
+		show_dialog("TOTPコードを入力してください");
+		return;
+	}
+
+	set_processing(true);
+	try {
 		const result = await api_post_xml<StandardAPIResult>("/api/secure/reset", { UID: uid, TOTP_CODE: code });
 		if (result.STATUS == false) {
 			show_dialog("コードが違います");
@@ -71,9 +109,16 @@ window.addEventListener("load", async function() {
 		}
 
 		show_sent();
-	};
+	} finally {
+		set_processing(false);
+	}
+}
 
-	mel.totp_skip_button.onclick = async function() {
+async function skip_totp() {
+	if (processing) return;
+
+	set_processing(true);
+	try {
 		const result = await api_post_xml<StandardAPIResult>("/api/secure/reset", { UID: uid, TOTP_SKIP: true });
 		if (result.STATUS == false) {
 			show_dialog("エラー");
@@ -81,8 +126,10 @@ window.addEventListener("load", async function() {
 		}
 
 		show_sent();
-	};
-});
+	} finally {
+		set_processing(false);
+	}
+}
 
 function show_sent() {
 	mel.start.style.display = "none";
