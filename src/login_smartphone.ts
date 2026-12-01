@@ -1,6 +1,6 @@
 import { XMLBuilder, XMLParser } from "fast-xml-parser";
 import { tokenkey_regist } from "./Tool/Tokenkey";
-import { show_dialog } from "webdialog";
+import { show_dialog, dialog_disable_default_css } from "webdialog";
 
 const redirect_table: Record<string, string> = {
 	"ilanes": "https://ilanes.rumiserver.com/",
@@ -28,6 +28,7 @@ window.addEventListener("load", function() {
 		return;
 	}
 
+	dialog_disable_default_css();
 	init();
 });
 
