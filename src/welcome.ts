@@ -279,7 +279,7 @@ window.addEventListener("load", async function() {
 		}
 
 		if (totp_settinged) {
-			window.location.href = "/dashboard.html";
+			await finish_welcome();
 			return;
 		}
 		mel.step_format.style.display = "none";
@@ -323,6 +323,22 @@ window.addEventListener("load", async function() {
 		try {
 			const totp_final = await api_post_xml<PostPrepareTotp>("/api/secure/totp", { CODE: mel.totp_code.value });
 			if (totp_final.STATUS == false) {
+				show_dialog("エラー");
+				return;
+			}
+		} catch {
+			show_dialog("エラー");
+			return;
+		}
+
+		await finish_welcome();
+	}
+
+	//初期設定の完了を記録してダッシュボードへ
+	async function finish_welcome() {
+		try {
+			const result = await api_post_xml<StandardAPIResult>("/api/user/self/welcome", {});
+			if (result.STATUS == false) {
 				show_dialog("エラー");
 				return;
 			}
