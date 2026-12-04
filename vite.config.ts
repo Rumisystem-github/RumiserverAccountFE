@@ -24,7 +24,7 @@ export default defineConfig(
 					header_form: resolve(__dirname, 'header_form.html'),
 					icon_form: resolve(__dirname, 'icon_form.html'),
 					login: resolve(__dirname, 'login.html'),
-					login_smartphone: resolve(__dirname, 'login_smartphone.html'),
+					'smartphone/login': resolve(__dirname, 'smartphone/login.html'),
 					prof_edit: resolve(__dirname, 'prof_edit.html'),
 					secure: resolve(__dirname, 'secure.html'),
 					secure_reset: resolve(__dirname, 'secure_reset.html'),

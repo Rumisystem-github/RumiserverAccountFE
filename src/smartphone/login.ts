@@ -1,5 +1,5 @@
 import { XMLBuilder, XMLParser } from "fast-xml-parser";
-import { tokenkey_regist } from "./Tool/Tokenkey";
+import { tokenkey_regist } from "../Tool/Tokenkey";
 import { show_dialog, dialog_disable_default_css } from "webdialog";
 
 const redirect_table: Record<string, string> = {
@@ -25,7 +25,7 @@ window.addEventListener("load", function() {
 	const ua_check = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
 	const touch_check = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && window.innerWidth <= 768;
 	if (!(ua_check || touch_check)) {
-		window.location.href = "login.html";
+		window.location.href = "/login.html";
 		return;
 	}
 
