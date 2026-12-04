@@ -1,5 +1,5 @@
 import { XMLBuilder, XMLParser } from "fast-xml-parser";
-import { tokenkey_regist } from "./Tool/Tokenkey";
+import { tokenkey_regist } from "../Tool/Tokenkey";
 import { show_dialog, dialog_disable_default_css } from "webdialog";
 
 const redirect_table: Record<string, string> = {
@@ -12,6 +12,7 @@ const redirect_table: Record<string, string> = {
 
 let mel = {
 	text_box: document.getElementById("TEXT_BOX")! as HTMLInputElement,
+	password_box: document.getElementById("PASSWORD_BOX")! as HTMLInputElement,
 	error: document.getElementById("ERROR")! as HTMLDivElement,
 	next_button: document.getElementById("NEXT_BUTTON")! as HTMLButtonElement
 };
@@ -24,7 +25,7 @@ window.addEventListener("load", function() {
 	const ua_check = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
 	const touch_check = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && window.innerWidth <= 768;
 	if (!(ua_check || touch_check)) {
-		window.location.href = "login.html";
+		window.location.href = "/login.html";
 		return;
 	}
 
@@ -42,6 +43,11 @@ function init() {
 
 	change_prompt("ユーザーID");
 	mel.text_box.name = "username";
+	mel.text_box.style.display = "";
+	mel.text_box.disabled = false;
+	mel.password_box.style.display = "none";
+	mel.password_box.disabled = false;
+	mel.password_box.value = "";
 	mel.next_button.onclick = function() {
 		userid_done();
 	};
@@ -54,9 +60,10 @@ function userid_done() {
 	if (mel.text_box.value == "") return;
 	user_id = mel.text_box.value;
 
-	change_prompt("パスワード");
-	mel.text_box.type = "password";
-	mel.text_box.name = "password";
+	//用意しておいたパスワード欄を出すだけ(1クリックで済む)
+	mel.text_box.style.display = "none";
+	mel.password_box.style.display = "";
+	mel.password_box.focus();
 	mel.next_button.onclick = function() {
 		password_done();
 	};
@@ -66,17 +73,19 @@ function userid_done() {
  * パスワード入力後
 */
 function password_done() {
-	if (mel.text_box.value == "") return;
-	password = mel.text_box.value;
+	if (mel.password_box.value == "") return;
+	password = mel.password_box.value;
 	login();
 }
 
 async function login() {
 	change_prompt("お待ちください。");
-	mel.text_box.type = "text";
 	mel.text_box.name = "wait";
 	mel.text_box.onkeydown = null;
+	mel.text_box.style.display = "";
 	mel.text_box.disabled = true;
+	mel.password_box.style.display = "none";
+	mel.password_box.disabled = true;
 
 	const publickey = await tokenkey_regist();
 

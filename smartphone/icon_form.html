@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<HTML>
+	<HEAD>
+		<TITLE>アイコン変更フォーム</TITLE>
+
+		<META NAME="viewport" CONTENT="width=device-width, initial-scale=1.0">
+
+		<LINK REL="stylesheet" HREF="https://rumishistem.co.jp/design/rumishistem.css">
+
+		<LINK REL="stylesheet" HREF="/Style/main.css">
+		<LINK REL="stylesheet" HREF="/Style/smartphone.css">
+
+		<STYLE>
+			body{
+				margin: 10px;
+			}
+
+			.MAIN{
+				display: flex;
+				flex-direction: column;
+
+				background-color: white;
+
+				padding: 10px;
+				box-sizing: border-box;
+			}
+
+			.DISPLAY{
+				width: 100%;
+				max-width: 256px;
+				height: auto;
+
+				border: solid 1px;
+
+				background-color: white;
+
+				touch-action: none;
+			}
+
+			.CONTROLE{
+				margin-top: 10px;
+			}
+
+			.INPUT_FIELD{
+				display: flex;
+				flex-direction: row;
+				align-items: center;
+			}
+
+			.INPUT_FIELD > span{
+				width: 1em;
+				text-align: center;
+			}
+
+			.INPUT_FIELD > input{
+				flex: 1;
+			}
+		</STYLE>
+	</HEAD>
+	<BODY>
+		<DIV CLASS="WAIT" ID="WAIT">
+			お待ち下さい...
+		</DIV>
+		<DIV CLASS="MAIN" ID="MAIN" STYLE="display: none;">
+			<CANVAS CLASS="DISPLAY" ID="DISPLAY"></CANVAS>
+
+			<DIV CLASS="CONTROLE">
+				<DIV>
+					<INPUT ID="INPUT_FILE" TYPE="FILE">
+				</DIV>
+				<DIV>
+					<BUTTON ID="RESET_BTN">リセット</BUTTON>
+					<INPUT TYPE="CHECKBOX" ID="INPUT_GUIDE" checked> <LABEL FOR="INPUT_GUIDE">ガイドを表示</LABEL>
+				</DIV>
+				<DIV>
+					<BUTTON ID="ZOOM_IN_BTN">拡大</BUTTON>
+					<BUTTON ID="ZOOM_OUT_BTN">縮小</BUTTON>
+				</DIV>
+				<DIV CLASS="INPUT_FIELD">
+					<SPAN>X</SPAN>
+					<INPUT TYPE="NUMBER" ID="INPUT_X" VALUE="0">
+				</DIV>
+				<DIV CLASS="INPUT_FIELD">
+					<SPAN>Y</SPAN>
+					<INPUT TYPE="NUMBER" ID="INPUT_Y" VALUE="0">
+				</DIV>
+				<DIV CLASS="INPUT_FIELD">
+					<SPAN>W</SPAN>
+					<INPUT TYPE="NUMBER" ID="INPUT_W" VALUE="0">
+				</DIV>
+				<DIV CLASS="INPUT_FIELD">
+					<SPAN>H</SPAN>
+					<INPUT TYPE="NUMBER" ID="INPUT_H" VALUE="0">
+				</DIV>
+				<DIV CLASS="INPUT_FIELD">
+					<BUTTON ID="APPLY_BTN">適用</BUTTON>
+				</DIV>
+			</DIV>
+		</DIV>
+	</BODY>
+	<SCRIPT SRC="/src/smartphone/icon_form.ts" TYPE="module"></SCRIPT>
+</HTML>

@@ -44,9 +44,10 @@
 		<DIV CLASS="PLATE">
 			<DIV>ログイン</DIV>
 			<DIV CLASS="ERROR" ID="ERROR"></DIV>
-			<INPUT TYPE="text" ID="TEXT_BOX" PLACEHOLDER="お待ちください。">
+			<INPUT TYPE="text" ID="TEXT_BOX" PLACEHOLDER="お待ちください。" AUTOCOMPLETE="username">
+			<INPUT TYPE="password" ID="PASSWORD_BOX" PLACEHOLDER="パスワード" NAME="password" AUTOCOMPLETE="current-password" STYLE="display: none;">
 			<BUTTON ID="NEXT_BUTTON">次へ</BUTTON>
 		</DIV>
 	</BODY>
-	<SCRIPT SRC="/src/login_smartphone.ts" TYPE="module"></SCRIPT>
+	<SCRIPT SRC="/src/smartphone/login.ts" TYPE="module"></SCRIPT>
 </HTML>

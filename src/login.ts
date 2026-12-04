@@ -23,7 +23,7 @@ window.addEventListener("load", function() {
 	const ua_check = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
 	const touch_check = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && window.innerWidth <= 768;
 	if (ua_check || touch_check) {
-		window.location.href = "login_smartphone.html";
+		window.location.href = "/smartphone/login.html";
 		return;
 	}
 
