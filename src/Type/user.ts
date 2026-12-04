@@ -11,5 +11,6 @@ export type User = {
 	ICON_URL: string,
 	HEADER_URL: string,
 	SUB: boolean,
-	STATUS: number
+	STATUS: number,
+	IS_WELCOME_DONE: boolean
 };

@@ -24,6 +24,12 @@ async function login() {
 		return;
 	}
 	user = login_result.USER as User;
+
+	//初期設定が終わっていなければwelcomeへ(welcome自身は除く)
+	if (user.IS_WELCOME_DONE == false && window.location.pathname != "/welcome.html") {
+		window.location.href = "/welcome.html";
+		return;
+	}
 }
 
 export function get_user(): User {
