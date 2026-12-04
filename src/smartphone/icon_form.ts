@@ -9,6 +9,7 @@ const TARGET_HEIGHT = 256;
 
 let mouse_click = false;
 let image = new Image();
+let gif_file: File | null = null;
 
 let mel = {
 	wait: document.getElementById("WAIT")! as HTMLDivElement,
@@ -182,6 +183,14 @@ image.addEventListener("load", ()=>{
 //ファイル選択
 function load_file(file: File) {
 	if (file == null) return;
+
+	//GIFは編集せずそのまま送るので、ファイル自体を保持する
+	if (file.type == "image/gif") {
+		gif_file = file;
+	} else {
+		gif_file = null;
+	}
+
 	const reader = new FileReader();
 	reader.onload = function() {
 		image.src = reader.result as string;
@@ -219,6 +228,23 @@ function draw() {
 
 //適用
 async function apply() {
+	//GIFは編集できないので、サイズが合っていればそのまま送る
+	if (gif_file != null) {
+		if (image.width != TARGET_WIDTH || image.height != TARGET_HEIGHT) {
+			show_dialog("GIFは" + TARGET_WIDTH + "x" + TARGET_HEIGHT + "のものを用意してください");
+			return;
+		}
+
+		const gif_binary = new Uint8Array(await gif_file.arrayBuffer());
+		const gif_result = await api_patch<StandardAPIResult>("/api/user/self/icon", gif_binary);
+		if (gif_result.STATUS) {
+			show_dialog("変更しました、たぶん。");
+		} else {
+			show_dialog("エラー");
+		}
+		return;
+	}
+
 	const x = Number.parseInt(mel.controle.x.value);
 	const y = Number.parseInt(mel.controle.y.value);
 	const w = Number.parseInt(mel.controle.w.value);
