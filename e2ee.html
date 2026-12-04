@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<HTML>
+	<HEAD>
+		<TITLE>E2EE</TITLE>
+
+		<LINK REL="stylesheet" HREF="https://rumishistem.co.jp/design/rumishistem.css">
+
+		<LINK REL="stylesheet" HREF="/Style/main.css">
+	</HEAD>
+	<BODY>
+		<DIV CLASS="PLATE">
+			<H1>金庫</H1>
+			るみさーばーは、貴様の個人情報やプライベートな情報をE2EEを用いて保存します。<BR>
+			これにゟ、クラッカーどころか、運営すらも貴様の情報にアクセスすることはできません。<BR>
+			このE2EEシステムを金庫と呼んでいます。<BR>
+			<BR>
+			<DETAILS>
+				<SUMMARY>E2EEとは？</SUMMARY>
+				E2EE(エンドツーエンド暗号化 / End-to-End Encryption)は、<BR>
+				貴様がデータを貴様だけが知る鍵を用いて暗号化し、それをサーバーへ保存する方式です。<BR>
+				鍵を知るのは貴様だけなので、貴様以外がデータを見ることはできません。<BR>
+				理論上、データの復号化に必要な年数は宇宙の寿命以上です。<BR>
+			</DETAILS>
+		</DIV>
+
+		<DIV CLASS="PLATE" ID="INITIAL_SETTING" STYLE="display: none;">
+			<H2>初期設定</H2>
+			<DIV ID="INITIAL_SETTING_WAIT">お待ちください。</DIV>
+			<DIV ID="INITIAL_SETTING_INFO" STYLE="display: none;">
+				<DIV>
+					あなたのパスフレーズ
+					<INPUT TYPE="text" ID="INITIAL_SETTING_INFO_PASSPHRASE" READONLY STYLE="width: 100%;">
+				</DIV>
+				<DIV>
+					パスフレーズは確実に保存してください。
+					<BUTTON ID="INITIAL_SETTING_INFO_DL">パスフレーズをダウンロード</BUTTON>
+					<BUTTON ID="INITIAL_SETTING_INFO_COPY">パスフレーズをコピー</BUTTON>
+				</DIV>
+				<DIV>
+					<BUTTON ID="INITIAL_SETTING_INFO_NEXT">次へ</BUTTON>
+				</DIV>
+			</DIV>
+			<DIV ID="INITIAL_SETTING_PASSCODE" STYLE="display: none;">
+				<DIV>
+					このデバイス用のパスコード(任意)
+					<BR>
+					パスコードを設定すると、このデバイスでは次回からパスフレーズの代わりにパスコードで金庫を開けます。
+					パスコードはこのデバイスにだけ保存され、サーバーには送られません。
+				</DIV>
+				<DIV>
+					パスコード(4文字以上)
+					<INPUT TYPE="password" ID="INITIAL_SETTING_PASSCODE_INPUT" STYLE="width: 100%;">
+				</DIV>
+				<DIV>
+					パスコード(確認)
+					<INPUT TYPE="password" ID="INITIAL_SETTING_PASSCODE_CONFIRM" STYLE="width: 100%;">
+				</DIV>
+				<DIV ID="INITIAL_SETTING_PASSCODE_ERROR" STYLE="display: none;"></DIV>
+				<DIV>
+					<BUTTON ID="INITIAL_SETTING_PASSCODE_SET" rd-primary>設定する</BUTTON>
+					<BUTTON ID="INITIAL_SETTING_PASSCODE_SKIP">設定しない</BUTTON>
+				</DIV>
+			</DIV>
+		</DIV>
+
+		<DIV CLASS="PLATE" ID="VAULT_SETTINGED" STYLE="display: none;">
+			金庫は設置済みです！
+		</DIV>
+	</BODY>
+	<SCRIPT SRC="/src/e2ee.ts" TYPE="module"></SCRIPT>
+</HTML>

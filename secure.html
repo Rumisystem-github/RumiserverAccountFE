@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<HTML>
+	<HEAD>
+		<TITLE>るみさーばーアカウント</TITLE>
+
+		<LINK REL="stylesheet" HREF="https://rumishistem.co.jp/design/rumishistem.css">
+
+		<LINK REL="stylesheet" HREF="/Style/main.css">
+	</HEAD>
+	<BODY>
+		<DIV CLASS="PLATE">
+			<H1>セキュリティ設定</H1>
+			るみさーばーアカウントのセキュリティ設定です。
+
+			<H2>パスワード</H2>
+			<BUTTON ID="PASSWORD_CHANGE">パスワードを変更する</BUTTON>
+			<DIV ID="PASSWORD_FORM" STYLE="display: none;">
+				新しいパスワードはサーバーが生成します。今のパスワードを入力してください。
+				<INPUT TYPE="password" ID="PASSWORD_CURRENT" PLACEHOLDER="今のパスワード">
+				<BUTTON ID="PASSWORD_CHANGE_DO">変更する</BUTTON>
+			</DIV>
+			<DIV ID="PASSWORD_DONE" STYLE="display: none;">
+				パスワードを変更しました。新しいパスワードはこれです。
+				<INPUT TYPE="text" ID="PASSWORD_GENERATED" readonly>
+				<BUTTON ID="PASSWORD_COPY">コピー</BUTTON>
+				<DIV STYLE="background-color: red;">
+					このパスワードは一度しか表示されません。必ず保存してください。
+				</DIV>
+			</DIV>
+
+			<H2>2段階認証</H2>
+			<DIV>
+				<DIV ID="TOTP_STATUS_NOSETTING" STYLE="display: none;">
+					<DIV ID="TOTP_SETTING_PREPARE" STYLE="display: block;">
+						<DIV STYLE="background-color: red;">二段階認証が未設定です、死にたいのか？</DIV>
+						<BUTTON ID="TOTP_SETTING">設定する</BUTTON>
+					</DIV>
+					<DIV ID="TOTP_SETTING_FINAL" STYLE="display: none;">
+						<A ID="TOTP_SETTING_FINAL_URL"><IMG ID="TOTP_SETTING_FINAL_QR" STYLE="width: 256px;"></A>
+						<INPUT TYPE="text" ID="TOTP_SETTING_FINAL_KEY" readonly>
+						<HR>
+						<INPUT TYPE="text" ID="TOTP_SETTING_FINAL_CODE" PLACEHOLDER="TOTPコードを">
+						<BUTTON ID="TOTP_SETTING_FINAL_NEXT">次へ</BUTTON>
+					</DIV>
+				</DIV>
+				<DIV ID="TOTP_STATUS_OK" STYLE="display: none;">
+					二段階認証は設定済みです！素晴らしい
+					<BUTTON ID="TOTP_DELETE">解除する</BUTTON>
+				</DIV>
+			</DIV>
+		</DIV>
+	</BODY>
+	<SCRIPT SRC="/src/secure.ts" TYPE="module"></SCRIPT>
+</HTML>

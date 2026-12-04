@@ -1,0 +1,50 @@
+.WELCOME{
+	text-align: center;
+}
+
+.WELCOME .NEXT_ROW{
+	margin-top: 20px;
+}
+
+.BUTTON_ROW{
+	display: flex;
+	gap: 10px;
+}
+
+.NOTE{
+	color: gray;
+	font-size: 0.9em;
+}
+
+.DONE_ROW{
+	margin-top: 15px;
+	text-align: right;
+}
+
+.UNIT_ROW{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+
+	margin-top: 10px;
+}
+
+.UNIT_ROW .UNIT_NAME{
+	width: 7em;
+}
+
+.UNIT_ROW .UNIT_SAMPLE{
+	color: gray;
+}
+
+#FORMAT_LIST FIELDSET{
+	border: 1px solid gray;
+	border-radius: 8px;
+	margin-top: 12px;
+	padding: 2px 12px 10px;
+}
+
+#FORMAT_LIST LEGEND{
+	padding: 0 6px;
+	font-weight: bold;
+}

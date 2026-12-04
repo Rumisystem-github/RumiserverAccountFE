@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<HTML>
+	<HEAD>
+		<TITLE>セキュリティリセット</TITLE>
+
+		<LINK REL="stylesheet" HREF="https://rumishistem.co.jp/design/rumishistem.css">
+
+		<LINK REL="stylesheet" HREF="/Style/main.css">
+	</HEAD>
+	<BODY>
+		<DIV CLASS="PLATE">
+			<DIV ID="RESET_REQUEST">
+				<H1>セキュリティリセット</H1>
+				パスワードや2段階認証を忘れた場合に、登録済みの連絡先へリセット用URLを送ります。
+
+				<DIV ID="RESET_START">
+					<INPUT TYPE="text" ID="RESET_UID" PLACEHOLDER="ユーザーID">
+					<BUTTON ID="RESET_SEND">送信する</BUTTON>
+				</DIV>
+
+				<DIV ID="RESET_TOTP" STYLE="display: none;">
+					<HR>
+					2段階認証が設定されています。コードを入力してください。
+					<INPUT TYPE="text" ID="RESET_TOTP_CODE" PLACEHOLDER="TOTPコード">
+					<BUTTON ID="RESET_TOTP_SEND">認証する</BUTTON>
+					<HR>
+					2段階認証のコードも分からない場合は、コードなしで送信できます。
+					この場合、リセット時に2段階認証も解除されます。
+					<BUTTON ID="RESET_TOTP_SKIP">TOTPを忘れた</BUTTON>
+				</DIV>
+
+				<DIV ID="RESET_SENT" STYLE="display: none;">
+					<HR>
+					送信しました。メール、またはFediverseのDMを確認してください。
+					URLの有効期限は30分です。
+				</DIV>
+			</DIV>
+
+			<DIV ID="RESET_RESULT" STYLE="display: none;">
+				<H1>セキュリティリセット</H1>
+
+				<DIV ID="RESET_RESULT_WAIT">
+					確認しています。お待ちください。
+				</DIV>
+
+				<DIV ID="RESET_RESULT_OK" STYLE="display: none;">
+					リセットが完了しました。新しいパスワードはこれです。
+					<INPUT TYPE="text" ID="RESET_NEW_PASSWORD" readonly>
+					<BUTTON ID="RESET_COPY">コピー</BUTTON>
+					<DIV STYLE="background-color: red;">
+						このパスワードは一度しか表示されません。必ず保存してください。
+						保存したら、すぐにログインしてパスワードを変更してください。
+					</DIV>
+					<A HREF="/login.html">ログインへ</A>
+				</DIV>
+
+				<DIV ID="RESET_RESULT_ERROR" STYLE="display: none;">
+					URLが無効か、期限切れです。もう一度リセットを申請してください。
+					<A HREF="/secure_reset.html">リセットを申請する</A>
+				</DIV>
+			</DIV>
+		</DIV>
+	</BODY>
+	<SCRIPT SRC="/src/secure_reset.ts" TYPE="module"></SCRIPT>
+</HTML>

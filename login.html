@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<HTML>
+	<HEAD>
+		<TITLE>ログイン</TITLE>
+
+		<LINK REL="stylesheet" HREF="https://rumishistem.co.jp/design/rumishistem.css">
+
+		<LINK REL="stylesheet" HREF="/Style/main.css">
+
+		<STYLE>
+			:root{
+				--PLATE_WIDHT: 300px;
+				--PLATE_HEIGHT: 120px;
+			}
+
+			.PLATE{
+				display: flex;
+				flex-direction: column;
+
+				position: fixed;
+				top: calc(50vh - (var(--PLATE_HEIGHT) / 2));
+				left: 50px;
+
+				width: var(--PLATE_WIDHT);
+				height: var(--PLATE_HEIGHT);
+			}
+
+			.PLATE > div{
+				height: calc(var(--PLATE_HEIGHT) / 2);
+			}
+
+			.PLATE > .ERROR{
+				color: red;
+			}
+		</STYLE>
+	</HEAD>
+	<BODY>
+		<DIV CLASS="PLATE">
+			<DIV>ログイン</DIV>
+			<DIV CLASS="ERROR" ID="ERROR"></DIV>
+			<INPUT TYPE="text" ID="TEXT_BOX" PLACEHOLDER="お待ちください。">
+			<A HREF="/secure_reset.html">パスワードとかを忘れた</A>
+		</DIV>
+	</BODY>
+
+	<SCRIPT SRC="/src/login.ts" TYPE="module"></SCRIPT>
+</HTML>

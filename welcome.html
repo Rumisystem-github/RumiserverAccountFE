@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<HTML>
+	<HEAD>
+		<TITLE>るみさーばーアカウント</TITLE>
+
+		<LINK REL="stylesheet" HREF="https://rumishistem.co.jp/design/rumishistem.css">
+
+		<LINK REL="stylesheet" HREF="/Style/main.css">
+		<LINK REL="stylesheet" HREF="/Style/prof_edit.css">
+		<LINK REL="stylesheet" HREF="/Style/welcome.css">
+	</HEAD>
+	<BODY>
+		<!--ようこそ画面-->
+		<DIV CLASS="PLATE WELCOME" ID="STEP_WELCOME">
+			<H1>るみさーばーへようこそ！</H1>
+			<P>まずはプロフィールを設定しましょう。</P>
+			<DIV CLASS="NEXT_ROW">
+				<BUTTON ID="WELCOME_NEXT">次へ</BUTTON>
+			</DIV>
+		</DIV>
+
+		<!--プロフィール設定画面-->
+		<DIV ID="STEP_PROFILE" STYLE="display: none;">
+			<DIV CLASS="PLATE">
+				<H1>プロフィールの設定</H1>
+			</DIV>
+
+			<DIV CLASS="PLATE USER">
+				<IMG CLASS="HEADER" ID="USER_HEADER" TITLE="クリックでヘッダーを変更">
+				<DIV>
+					<DIV CLASS="ICON_AREA">
+						<IMG CLASS="ICON" ID="USER_ICON" TITLE="クリックでアイコンを変更">
+						<INPUT TYPE="text" ID="USER_NAME" PLACEHOLDER="ユーザー名" STYLE="width: 300px;">
+					</DIV>
+					<DIV CLASS="FIELD">
+						<DIV CLASS="BUTTON_ROW">
+							<BUTTON ID="ICON_CHANGE">アイコンを変更</BUTTON>
+							<BUTTON ID="HEADER_CHANGE">ヘッダーを変更</BUTTON>
+						</DIV>
+						<P CLASS="NOTE">アイコンとヘッダーは、編集画面で「適用」を押した時点で保存されます。</P>
+						<DIV CLASS="DONE_ROW">
+							<BUTTON ID="PROFILE_NEXT">次へ</BUTTON>
+						</DIV>
+					</DIV>
+				</DIV>
+			</DIV>
+		</DIV>
+
+		<!--単位設定画面-->
+		<DIV ID="STEP_UNIT" STYLE="display: none;">
+			<DIV CLASS="PLATE">
+				<H1>単位を決める</H1>
+				<P>表示に使う単位を選んでください。右側にサンプルデータでの表示例が出ます。</P>
+			</DIV>
+
+			<DIV CLASS="PLATE">
+				<DIV ID="UNIT_LIST"></DIV>
+				<DIV CLASS="DONE_ROW">
+					<BUTTON ID="UNIT_BACK">戻る</BUTTON>
+					<BUTTON ID="UNIT_NEXT">次へ</BUTTON>
+				</DIV>
+			</DIV>
+		</DIV>
+
+		<!--フォーマット設定画面-->
+		<DIV ID="STEP_FORMAT" STYLE="display: none;">
+			<DIV CLASS="PLATE">
+				<H1>フォーマットを決める</H1>
+				<P>日付や数値の書き方を選んでください。右側に表示例が出ます。</P>
+			</DIV>
+
+			<DIV CLASS="PLATE">
+				<DIV ID="FORMAT_LIST"></DIV>
+				<DIV CLASS="DONE_ROW">
+					<BUTTON ID="FORMAT_BACK">戻る</BUTTON>
+					<BUTTON ID="FORMAT_DONE">完了</BUTTON>
+				</DIV>
+			</DIV>
+		</DIV>
+
+		<!--TOTP設定画面(必須・設定済みなら出ない)-->
+		<DIV ID="STEP_TOTP" STYLE="display: none;">
+			<DIV CLASS="PLATE">
+				<H1>二段階認証の設定</H1>
+				<P>セキュリティのため、二段階認証(TOTP)の設定が必須です。認証アプリでQRコードを読み取り、出てきたコードを入力してください。</P>
+			</DIV>
+
+			<DIV CLASS="PLATE">
+				<DIV ID="TOTP_PREPARE">
+					<BUTTON ID="TOTP_SETTING">設定する</BUTTON>
+				</DIV>
+				<DIV ID="TOTP_FINAL" STYLE="display: none;">
+					<A ID="TOTP_URL"><IMG ID="TOTP_QR" STYLE="width: 256px;"></A>
+					<BR>
+					<INPUT TYPE="text" ID="TOTP_KEY" readonly>
+					<BR>
+					<INPUT TYPE="text" ID="TOTP_CODE" PLACEHOLDER="TOTPコードを">
+					<DIV CLASS="DONE_ROW">
+						<BUTTON ID="TOTP_DONE">完了</BUTTON>
+					</DIV>
+				</DIV>
+			</DIV>
+		</DIV>
+
+		<!--アイコン編集画面-->
+		<DIV CLASS="DIALOG_BG" ID="ICON_EDITOR_BG" STYLE="display: none;"></DIV>
+		<DIV CLASS="PLATE XY_CENTER EDITOR ICON_EDITOR" ID="ICON_EDITOR" STYLE="display: none;">
+			<IFRAME SRC="/icon_form.html"></IFRAME>
+		</DIV>
+
+		<!--ヘッダー編集画面-->
+		<DIV CLASS="DIALOG_BG" ID="HEADER_EDITOR_BG" STYLE="display: none;"></DIV>
+		<DIV CLASS="PLATE XY_CENTER EDITOR HEADER_EDITOR" ID="HEADER_EDITOR" STYLE="display: none;">
+			<IFRAME SRC="/header_form.html"></IFRAME>
+		</DIV>
+	</BODY>
+	<SCRIPT SRC="/src/welcome.ts" TYPE="module"></SCRIPT>
+</HTML>
