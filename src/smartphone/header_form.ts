@@ -208,7 +208,7 @@ function reset() {
 	const new_width = Number.parseInt(mel.controle.w.value);
 	const new_height = aspect_calc(new_width, original_width, original_height);
 	const new_x = Number.parseInt(mel.controle.x.value);
-	const new_y = Math.floor((TARGET_WIDTH - new_height) / 2);
+	const new_y = Math.floor((TARGET_HEIGHT - new_height) / 2);
 
 	mel.controle.x.value = new_x.toString();
 	mel.controle.y.value = new_y.toString();
