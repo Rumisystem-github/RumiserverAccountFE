@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { resolve } from 'path';
 
 export default defineConfig(
 	{
@@ -11,6 +12,24 @@ export default defineConfig(
 				protocol: "ws",
 				host: "localhost",
 				clientPort: 4000
+			}
+		},
+		build: {
+			rollupOptions: {
+				input: {
+					index: resolve(__dirname, 'index.html'),
+					auth: resolve(__dirname, 'auth.html'),
+					dashboard: resolve(__dirname, 'dashboard.html'),
+					e2ee: resolve(__dirname, 'e2ee.html'),
+					header_form: resolve(__dirname, 'header_form.html'),
+					icon_form: resolve(__dirname, 'icon_form.html'),
+					login: resolve(__dirname, 'login.html'),
+					login_smartphone: resolve(__dirname, 'login_smartphone.html'),
+					prof_edit: resolve(__dirname, 'prof_edit.html'),
+					secure: resolve(__dirname, 'secure.html'),
+					secure_reset: resolve(__dirname, 'secure_reset.html'),
+					welcome: resolve(__dirname, 'welcome.html')
+				}
 			}
 		}
 	}
