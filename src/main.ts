@@ -2,12 +2,25 @@ import type { User } from "./Type/user";
 import { tokenkey_is_logined } from "./Tool/Tokenkey";
 import { api_get } from "./Tool/api";
 import type { GetSessionSelf } from "./Type/api_type";
+import { is_smartphone, page_name } from "./Tool/device";
 import { dialog_disable_default_css } from "webdialog";
+
+//スマホ用ページがあるページ
+const smartphone_page_list = ["dashboard", "welcome", "prof_edit", "secure", "e2ee", "icon_form", "header_form", "auth"];
 
 let user: User;
 
 export async function init() {
 	dialog_disable_default_css();
+
+	//スマホならスマホ用ページへ
+	if (is_smartphone()) {
+		const name = page_name();
+		if (smartphone_page_list.includes(name)) {
+			window.location.href = "/smartphone/" + name + ".html" + window.location.search;
+			return;
+		}
+	}
 
 	await login();
 }

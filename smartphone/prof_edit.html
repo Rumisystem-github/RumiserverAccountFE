@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<HTML>
+	<HEAD>
+		<TITLE>るみさーばーアカウント</TITLE>
+
+		<META NAME="viewport" CONTENT="width=device-width, initial-scale=1.0">
+
+		<LINK REL="stylesheet" HREF="https://rumishistem.co.jp/design/rumishistem.css">
+
+		<LINK REL="stylesheet" HREF="/Style/main.css">
+		<LINK REL="stylesheet" HREF="/Style/smartphone.css">
+	</HEAD>
+	<BODY>
+		<DIV CLASS="PLATE">
+			<H1>プロフィール編集</H1>
+		</DIV>
+
+		<DIV CLASS="PLATE USER">
+			<IMG CLASS="HEADER" ID="USER_HEADER" TITLE="タップでヘッダーを変更">
+			<DIV>
+				<DIV CLASS="ICON_AREA">
+					<IMG CLASS="ICON" ID="USER_ICON" TITLE="タップでアイコンを変更">
+					<SPAN CLASS="NAME" ID="USER_NAME_VIEW" TITLE="タップで名前を変更"></SPAN>
+					<INPUT TYPE="text" ID="USER_NAME" PLACEHOLDER="名前" STYLE="display: none; width: 100%;">
+				</DIV>
+				<DIV CLASS="FIELD">
+					<DIV CLASS="DESCRIPTION_VIEW" ID="USER_DESCRIPTION_VIEW" TITLE="タップでプロフィールを変更"></DIV>
+					<TEXTAREA ID="USER_DESCRIPTION" PLACEHOLDER="プロフ" ROWS="4" STYLE="display: none; width: 100%;"></TEXTAREA>
+				</DIV>
+			</DIV>
+		</DIV>
+
+		<!--アイコン編集画面-->
+		<DIV CLASS="DIALOG_BG" ID="ICON_EDITOR_BG" STYLE="display: none;"></DIV>
+		<DIV CLASS="PLATE EDITOR ICON_EDITOR" ID="ICON_EDITOR" STYLE="display: none;">
+			<IFRAME SRC="/smartphone/icon_form.html"></IFRAME>
+		</DIV>
+
+		<!--ヘッダー編集画面-->
+		<DIV CLASS="DIALOG_BG" ID="HEADER_EDITOR_BG" STYLE="display: none;"></DIV>
+		<DIV CLASS="PLATE EDITOR HEADER_EDITOR" ID="HEADER_EDITOR" STYLE="display: none;">
+			<IFRAME SRC="/smartphone/header_form.html"></IFRAME>
+		</DIV>
+	</BODY>
+	<SCRIPT SRC="/src/smartphone/prof_edit.ts" TYPE="module"></SCRIPT>
+</HTML>

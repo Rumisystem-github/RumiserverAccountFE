@@ -1,6 +1,7 @@
 import { show_dialog, dialog_disable_default_css } from "webdialog";
 import { api_get, api_post_xml } from "./Tool/api";
 import { tokenkey_regist } from "./Tool/Tokenkey";
+import { is_smartphone } from "./Tool/device";
 import { copy_text } from "./Tool/clipboard";
 import type { GetReset, PostReset, StandardAPIResult } from "./Type/api_type";
 
@@ -28,6 +29,12 @@ let uid: string = "";
 let processing: boolean = false;
 
 window.addEventListener("load", async function() {
+	//スマホならスマホ用ページへ
+	if (is_smartphone()) {
+		window.location.href = "/smartphone/secure_reset.html" + window.location.search;
+		return;
+	}
+
 	dialog_disable_default_css();
 
 	//リセットURLを開いた場合

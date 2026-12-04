@@ -1,0 +1,137 @@
+/*スマホ用ページ共通*/
+
+.PLATE{
+	margin: 10px;
+	padding: 10px;
+	box-sizing: border-box;
+}
+
+INPUT, SELECT, TEXTAREA{
+	font-size: 16px;
+	padding: 10px;
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+BUTTON{
+	font-size: 16px;
+	padding: 10px 16px;
+	min-height: 44px;
+}
+
+IMG{
+	max-width: 100%;
+}
+
+/*-------------------------プロフィール-------------------------*/
+
+.USER > .HEADER{
+	width: 100%;
+	max-height: 30vh;
+	object-fit: cover;
+	object-position: center;
+}
+
+.USER .ICON{
+	width: 64px;
+	height: 64px;
+	object-fit: cover;
+}
+
+.USER .NAME{
+	font-size: 1.2em;
+	font-weight: bold;
+}
+
+/*-------------------------メニュー-------------------------*/
+
+.MENU{
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.MENU BUTTON{
+	width: 100%;
+}
+
+/*-------------------------編集画面(アイコン/ヘッダー)-------------------------*/
+
+.DIALOG_BG{
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background-color: rgba(0, 0, 0, 0.5);
+	z-index: 100;
+}
+
+.EDITOR{
+	position: fixed;
+	top: 5vh;
+	left: 5vw;
+	width: 90vw;
+	height: 90vh;
+	z-index: 101;
+}
+
+.EDITOR > IFRAME{
+	width: 100%;
+	height: 100%;
+	border: none;
+}
+
+/*-------------------------welcome-------------------------*/
+
+.WELCOME{
+	text-align: center;
+}
+
+.WELCOME .NEXT_ROW{
+	margin-top: 20px;
+}
+
+.BUTTON_ROW{
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.NOTE{
+	color: gray;
+	font-size: 0.9em;
+}
+
+.DONE_ROW{
+	margin-top: 15px;
+	text-align: right;
+}
+
+.UNIT_ROW{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-top: 10px;
+}
+
+.UNIT_ROW .UNIT_NAME{
+	width: 7em;
+}
+
+.UNIT_ROW .UNIT_SAMPLE{
+	color: gray;
+}
+
+#FORMAT_LIST FIELDSET{
+	border: 1px solid gray;
+	border-radius: 8px;
+	margin-top: 12px;
+	padding: 2px 12px 10px;
+}
+
+#FORMAT_LIST LEGEND{
+	padding: 0 6px;
+	font-weight: bold;
+}
