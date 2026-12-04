@@ -33,7 +33,9 @@ async function login() {
 	user = login_result.USER as User;
 
 	//初期設定が終わっていなければwelcomeへ(welcome自身は除く)
-	if (user.IS_WELCOME_DONE == false && window.location.pathname != "/smartphone/welcome.html") {
+	//iframe内(welcomeに埋め込まれたアイコン/ヘッダー編集)では飛ばさない。
+	//飛ばすとwelcomeの中でwelcomeが開かれて無限にネストする
+	if (user.IS_WELCOME_DONE == false && window.location.pathname != "/smartphone/welcome.html" && window.self == window.top) {
 		window.location.href = "/smartphone/welcome.html";
 		return;
 	}
