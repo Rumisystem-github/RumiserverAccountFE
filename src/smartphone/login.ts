@@ -43,6 +43,8 @@ function init() {
 
 	change_prompt("ユーザーID");
 	mel.text_box.name = "username";
+	mel.text_box.inputMode = "";
+	mel.text_box.autocomplete = "username";
 	mel.text_box.style.display = "";
 	mel.text_box.disabled = false;
 	mel.password_box.style.display = "none";
@@ -75,6 +77,15 @@ function userid_done() {
 function password_done() {
 	if (mel.password_box.value == "") return;
 	password = mel.password_box.value;
+	login();
+}
+
+/**
+ * 二段階認証コード入力後
+*/
+function totp_done() {
+	if (mel.text_box.value == "") return;
+	totp = mel.text_box.value;
 	login();
 }
 
@@ -146,11 +157,15 @@ async function login() {
 			case "TOTP": {
 				change_prompt("二段階認証");
 				mel.text_box.disabled = false;
+				mel.text_box.inputMode = "numeric";
+				mel.text_box.autocomplete = "one-time-code";
 				mel.text_box.onkeydown = function(e) {
 					if (e.key === "Enter") {
-						totp = mel.text_box.value;
-						login();
+						totp_done();
 					}
+				};
+				mel.next_button.onclick = function() {
+					totp_done();
 				};
 				return;
 			}
