@@ -56,3 +56,7 @@
 
 	overflow-wrap: break-word;
 }
+
+.USER > div > .BADGE_LIST{
+	margin-left: calc(var(--USER_ICON_SIZE) + (10px * 2));
+}
