@@ -7,3 +7,31 @@ body{
 	min-height: 100vh;
 	height: fit-content;
 }
+/*-------------------------バッジ-------------------------*/
+
+.BADGE_LIST{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+
+	margin-top: 5px;
+}
+
+.BADGE{
+	background-color: rgba(168, 237, 234, 0.6);
+
+	border: 1px solid rgba(131, 131, 131, 0.35);
+	border-radius: 10px;
+
+	padding: 1px 8px;
+
+	font-size: 0.8em;
+}
+
+.BADGE_ADMIN{
+	background-color: rgba(254, 214, 227, 0.8);
+}
+
+.BADGE_INDIAN{
+	background-color: rgba(255, 224, 178, 0.8);
+}
