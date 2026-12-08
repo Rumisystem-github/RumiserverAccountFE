@@ -99,7 +99,7 @@ export type SignData = {
 /**
  * トークンキーで署名を作成します
  */
-export async function tokenkey_sign(path: string, body: Uint8Array): Promise<SignData> {
+export async function tokenkey_sign(method: string, path: string, body: Uint8Array): Promise<SignData> {
 	const keypair = await get_db<CryptoKeyPair>(ID);
 	if (keypair == null) throw new Error("トークンキーがねえぞ！");
 
@@ -107,7 +107,7 @@ export async function tokenkey_sign(path: string, body: Uint8Array): Promise<Sig
 	const fingerprint = await sha_256(new Uint8Array(await crypto.subtle.exportKey("raw", keypair.publicKey)));
 	const nonce = random_number();
 	const body_sha256 = await sha_256(body);
-	const sign_text = `${timestamp}\n${nonce}\n${fingerprint}\n${path}\n${body_sha256}`;
+	const sign_text = `${method}\n${timestamp}\n${nonce}\n${fingerprint}\n${path}\n${body_sha256}`;
 
 	const data = new TextEncoder().encode(sign_text);
 	const sign = await crypto.subtle.sign(

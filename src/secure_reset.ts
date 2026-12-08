@@ -1,9 +1,9 @@
 import { show_dialog, dialog_disable_default_css } from "webdialog";
-import { api_get, api_post_xml } from "./Tool/api";
+import { api_get, api_post, api_post_xml } from "./Tool/api";
 import { tokenkey_regist } from "./Tool/Tokenkey";
 import { is_smartphone } from "./Tool/device";
 import { copy_text } from "./Tool/clipboard";
-import type { GetReset, PostReset, StandardAPIResult } from "./Type/api_type";
+import type { GetReset, PostReset, PostResetConsume, StandardAPIResult } from "./Type/api_type";
 
 let mel = {
 	request: document.getElementById("RESET_REQUEST")! as HTMLDivElement,
@@ -18,6 +18,8 @@ let mel = {
 	result: {
 		root: document.getElementById("RESET_RESULT")! as HTMLDivElement,
 		wait: document.getElementById("RESET_RESULT_WAIT")! as HTMLDivElement,
+		confirm: document.getElementById("RESET_RESULT_CONFIRM")! as HTMLDivElement,
+		execute_button: document.getElementById("RESET_EXECUTE")! as HTMLButtonElement,
 		ok: document.getElementById("RESET_RESULT_OK")! as HTMLDivElement,
 		password: document.getElementById("RESET_NEW_PASSWORD")! as HTMLInputElement,
 		copy_button: document.getElementById("RESET_COPY")! as HTMLButtonElement,
@@ -150,6 +152,7 @@ async function show_result(token: string) {
 
 	await tokenkey_regist();
 
+	//開いただけではリセットしない。まず有効かだけ確かめる
 	try {
 		const result = await api_get<GetReset>("/api/secure/reset/" + encodeURIComponent(token));
 		if (result.STATUS == false) {
@@ -158,14 +161,34 @@ async function show_result(token: string) {
 			return;
 		}
 
-		mel.result.password.value = result.PASSWORD;
 		mel.result.wait.style.display = "none";
-		mel.result.ok.style.display = "block";
+		mel.result.confirm.style.display = "block";
 	} catch (e) {
 		mel.result.wait.style.display = "none";
 		mel.result.error.style.display = "block";
 		return;
 	}
+
+	mel.result.execute_button.onclick = async function() {
+		mel.result.execute_button.disabled = true;
+
+		try {
+			const result = await api_post<PostResetConsume>("/api/secure/reset/" + encodeURIComponent(token), new Uint8Array(0));
+			if (result.STATUS == false) {
+				mel.result.confirm.style.display = "none";
+				mel.result.error.style.display = "block";
+				return;
+			}
+
+			mel.result.password.value = result.PASSWORD;
+			mel.result.confirm.style.display = "none";
+			mel.result.ok.style.display = "block";
+		} catch (e) {
+			mel.result.confirm.style.display = "none";
+			mel.result.error.style.display = "block";
+			return;
+		}
+	};
 
 	mel.result.copy_button.onclick = async function() {
 		await copy_text(mel.result.password.value);

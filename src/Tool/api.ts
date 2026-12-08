@@ -10,7 +10,7 @@ const BASE_URL = (function() {
 })();
 
 export async function api_get<T>(path: string): Promise<T> {
-	const sign_data = await tokenkey_sign(path, new Uint8Array(0));
+	const sign_data = await tokenkey_sign("GET", path, new Uint8Array(0));
 	let ajax = await fetch(BASE_URL + path, {
 		method: "GET",
 		headers: {
@@ -28,7 +28,7 @@ export async function api_get<T>(path: string): Promise<T> {
 }
 
 export async function api_post<T>(path: string, body: Uint8Array): Promise<T> {
-	const sign_data = await tokenkey_sign(path, body);
+	const sign_data = await tokenkey_sign("POST", path, body);
 	let ajax = await fetch(BASE_URL + path, {
 		method: "POST",
 		headers: {
@@ -47,7 +47,7 @@ export async function api_post<T>(path: string, body: Uint8Array): Promise<T> {
 }
 
 export async function api_patch<T>(path: string, body: Uint8Array): Promise<T> {
-	const sign_data = await tokenkey_sign(path, body);
+	const sign_data = await tokenkey_sign("PATCH", path, body);
 	let ajax = await fetch(BASE_URL + path, {
 		method: "PATCH",
 		headers: {

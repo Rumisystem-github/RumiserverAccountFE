@@ -31,6 +31,10 @@ export type PostReset = {
 };
 
 export type GetReset = {
+	STATUS: boolean
+};
+
+export type PostResetConsume = {
 	STATUS: boolean,
 	PASSWORD: string
 };
