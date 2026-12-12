@@ -8,7 +8,11 @@ const permission_label_table: { [key: string]: string } = {
 	"account.secure": "アカウントのセキュリティ関係",
 	"account.e2ee": "アカウントのE2EE関係",
 	"account.follow": "アカウントのフォロー関係",
-	"account.block": "アカウントのブロック関係"
+	"account.block": "アカウントのブロック関係",
+	"chat.group": "チャットのグループ関係",
+	"chat.room": "チャットの部屋関係",
+	"chat.message": "チャットのメッセージ関係",
+	"chat.dm": "チャットのDM関係"
 };
 
 export type RuAuthPermission = {
