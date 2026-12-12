@@ -12,6 +12,13 @@ const permission_label_table: { [key: string]: string } = {
 	"chat.dm": "チャットのDM関係"
 };
 
+//認証IDとして使える形か(BEのRuAuthService.is_valid_idと合わせる)
+export function is_valid_id(id: string | null): id is string {
+	if (id == null) return false;
+	if (id.length < 32 || id.length > 128) return false;
+	return /^[A-Za-z0-9_-]+$/.test(id);
+}
+
 export type RuAuthPermission = {
 	name: string,
 	label: string,
