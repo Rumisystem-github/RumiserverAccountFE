@@ -1,12 +1,9 @@
 import { api_post_xml } from "./api";
 import type { StandardAPIResult } from "../Type/api_type";
 
-//RuAuthで要求できる権限(libjrumiserverのPermissionTypeと対応)
+//RuAuthで要求できる権限(libjrumiserverのPermissionTypeと対応。full・account.secure・account.e2eeは渡さない)
 const permission_label_table: { [key: string]: string } = {
-	"full": "全権限",
 	"account.data": "アカウントのデータ",
-	"account.secure": "アカウントのセキュリティ関係",
-	"account.e2ee": "アカウントのE2EE関係",
 	"account.follow": "アカウントのフォロー関係",
 	"account.block": "アカウントのブロック関係",
 	"chat.group": "チャットのグループ関係",
