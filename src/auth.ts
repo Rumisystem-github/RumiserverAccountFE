@@ -1,6 +1,6 @@
 import { init } from "./main";
 import { show_dialog } from "webdialog";
-import { normalize_app_name, parse_permission, permission_mode_text, send_approval } from "./Tool/ruauth";
+import { is_valid_id, normalize_app_name, parse_permission, permission_mode_text, send_approval } from "./Tool/ruauth";
 
 let mel = {
 	error: document.getElementById("AUTH_ERROR")! as HTMLDivElement,
@@ -25,7 +25,7 @@ window.addEventListener("load", async function() {
 	const permission_list = parse_permission(permission_query);
 	const app_name = normalize_app_name(query.get("name"));
 
-	if (id == null || id == "" || permission_query == null || permission_list == null) {
+	if (is_valid_id(id) == false || permission_query == null || permission_list == null) {
 		mel.error.style.display = "";
 		return;
 	}
