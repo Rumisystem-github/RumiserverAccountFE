@@ -1,13 +1,40 @@
 <!DOCTYPE html>
 <HTML>
 	<HEAD>
-		<TITLE>認証</TITLE>
+		<TITLE>ログインの承認</TITLE>
 
 		<LINK REL="stylesheet" HREF="https://rumishistem.co.jp/design/rumishistem.css">
 
 		<LINK REL="stylesheet" HREF="/Style/main.css">
 	</HEAD>
 	<BODY>
+		<DIV CLASS="PLATE">
+			<H1>ログインの承認</H1>
+
+			<DIV ID="AUTH_ERROR" STYLE="display: none;">
+				このURLは不正です。アプリからもう一度開き直してください。
+			</DIV>
+
+			<DIV ID="AUTH_CONFIRM" STYLE="display: none;">
+				アプリがあなたのアカウントへログインしようとしています。
+				許可すると、アプリは以下の権限であなたのアカウントを操作できるようになります。
+
+				<UL ID="AUTH_PERMISSION_LIST"></UL>
+
+				心当たりがある場合だけ承認してください。
+				<HR>
+				<BUTTON ID="AUTH_APPROVE">承認する</BUTTON>
+				<BUTTON ID="AUTH_DENY">ログインしようとしていません</BUTTON>
+			</DIV>
+
+			<DIV ID="AUTH_DONE" STYLE="display: none;">
+				承認しました。アプリに戻ってください。
+			</DIV>
+
+			<DIV ID="AUTH_DENIED" STYLE="display: none;">
+				拒否しました。このログインは許可されません。
+			</DIV>
+		</DIV>
 	</BODY>
 	<SCRIPT SRC="/src/auth.ts" TYPE="module"></SCRIPT>
 </HTML>
