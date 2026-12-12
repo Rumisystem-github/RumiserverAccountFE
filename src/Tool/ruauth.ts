@@ -67,9 +67,19 @@ export function permission_mode_text(permission: RuAuthPermission): string {
 	return "書き込み";
 }
 
+//nameクエリ(アプリ名、自己申告)を表示・送信できる形にする。無い・空ならnull
+export function normalize_app_name(query: string | null): string | null {
+	if (query == null) return null;
+	//制御文字を除去し、BEの上限(256文字)に合わせて切る
+	const name = query.replace(/[\u0000-\u001F\u007F]/g, "").trim().substring(0, 256);
+	if (name == "") return null;
+	return name;
+}
+
 //承認・拒否をアカウントBEへ送る
-export async function send_approval(id: string, permission_query: string, approve: boolean): Promise<boolean> {
-	const path = "/api/auth/" + encodeURIComponent(id) + "/?permission=" + encodeURIComponent(permission_query);
+export async function send_approval(id: string, permission_query: string, approve: boolean, name: string | null): Promise<boolean> {
+	let path = "/api/auth/" + encodeURIComponent(id) + "/?permission=" + encodeURIComponent(permission_query);
+	if (name != null) path += "&name=" + encodeURIComponent(name);
 	const result = await api_post_xml<StandardAPIResult>(path, { APPROVE: approve });
 	return result.STATUS == true;
 }
